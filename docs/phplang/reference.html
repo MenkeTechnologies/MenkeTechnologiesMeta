@@ -44,7 +44,7 @@
             <span class="sep">/</span>
             <a href="https://github.com/MenkeTechnologies/phplang" target="_blank" rel="noopener noreferrer">GitHub</a>
           </nav>
-          <p class="docs-build-line">phplang v0.2.14 · PHP on fusevm · lex/parse → AST → fusevm bytecode → Cranelift JIT · no bespoke VM · MIT · in active development</p>
+          <p class="docs-build-line">phplang v0.2.17 · PHP on fusevm · lex/parse → AST → fusevm bytecode → Cranelift JIT · no bespoke VM · MIT · in active development</p>
         </div>
         <div class="tutorial-toolbar">
           <button type="button" class="btn btn-secondary" id="btnTheme" title="Toggle light/dark">Theme</button>
@@ -432,138 +432,144 @@ echo (new B)-&gt;f();   // =&gt; 9</code></pre>
       <section class="tutorial-section" id="ch-language-construct">
         <h2>Language construct</h2>
         <article class="doc-entry" id="doc-language-construct-1">
-          <h3><a class="doc-anchor" href="#doc-language-construct-1">#</a> <code>echo</code></h3>
+          <h3><a class="doc-anchor" href="#doc-language-construct-1">#</a> <code>__PROPERTY__</code></h3>
+          <pre><code class="lang-php">__PROPERTY__: string</code></pre>
+          <p>The name of the property whose hook it is written in; the empty string anywhere else.</p>
+          <pre><code class="lang-php">class C { public string $p { get =&gt; __PROPERTY__; } } echo (new C)-&gt;p;   // =&gt; p</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-language-construct-2">
+          <h3><a class="doc-anchor" href="#doc-language-construct-2">#</a> <code>echo</code></h3>
           <pre><code class="lang-php">echo expr[, expr …];   //  also: &lt;?= expr ?&gt;</code></pre>
           <p>Writes one or more values to standard output and has no return value. The short echo tag `&lt;?=` is the single-argument form. An object argument is converted through `__toString`, as it is everywhere a value becomes a string.</p>
           <pre><code class="lang-php">echo "hi", "!";   // =&gt; hi!</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-2">
-          <h3><a class="doc-anchor" href="#doc-language-construct-2">#</a> <code>print</code></h3>
+        <article class="doc-entry" id="doc-language-construct-3">
+          <h3><a class="doc-anchor" href="#doc-language-construct-3">#</a> <code>print</code></h3>
           <pre><code class="lang-php">print expr;</code></pre>
           <p>Writes a single value to standard output. It is an expression that evaluates to `1`, binding looser than assignment, so `$r = print "a";` prints `a` and leaves `1` in `$r`.</p>
           <pre><code class="lang-php">print "hi";   // =&gt; hi</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-3">
-          <h3><a class="doc-anchor" href="#doc-language-construct-3">#</a> <code>include</code></h3>
+        <article class="doc-entry" id="doc-language-construct-4">
+          <h3><a class="doc-anchor" href="#doc-language-construct-4">#</a> <code>include</code></h3>
           <pre><code class="lang-php">include expr</code></pre>
           <p>Loads, compiles and runs the named file IN THE CURRENT SCOPE — its variables are the includer's, its functions and classes become global — and evaluates to the file's `return` value, or `1`. A bare relative name is looked for in the working directory and then in the including file's directory; `./` and `../` are relative to the working directory. A file that cannot be read warns `Failed to open stream` and `Failed opening … for inclusion` and yields `false`. A syntax error in the file throws `ParseError`. The loaded code names its own file in diagnostics, traces, `__FILE__` and `__DIR__`, and a trace shows it as an `include('…')` frame. DIVERGENCE: `include_path` is `.` — there is no PEAR directory — and a `declare(strict_types=1)` in an included file does not switch its calls to strict mode.</p>
           <pre><code class="lang-php">$r = include "config.php";</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-4">
-          <h3><a class="doc-anchor" href="#doc-language-construct-4">#</a> <code>include_once</code></h3>
+        <article class="doc-entry" id="doc-language-construct-5">
+          <h3><a class="doc-anchor" href="#doc-language-construct-5">#</a> <code>include_once</code></h3>
           <pre><code class="lang-php">include_once expr</code></pre>
           <p>`include`, unless the resolved file has already been loaded (the main script counts), in which case it evaluates to `true` and does nothing.</p>
         </article>
-        <article class="doc-entry" id="doc-language-construct-5">
-          <h3><a class="doc-anchor" href="#doc-language-construct-5">#</a> <code>require</code></h3>
+        <article class="doc-entry" id="doc-language-construct-6">
+          <h3><a class="doc-anchor" href="#doc-language-construct-6">#</a> <code>require</code></h3>
           <pre><code class="lang-php">require expr</code></pre>
           <p>`include`, except that a file that cannot be read warns `Failed to open stream` and then throws `Error: Failed opening required '…'`.</p>
           <pre><code class="lang-php">require __DIR__ . "/lib.php";</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-6">
-          <h3><a class="doc-anchor" href="#doc-language-construct-6">#</a> <code>require_once</code></h3>
+        <article class="doc-entry" id="doc-language-construct-7">
+          <h3><a class="doc-anchor" href="#doc-language-construct-7">#</a> <code>require_once</code></h3>
           <pre><code class="lang-php">require_once expr</code></pre>
           <p>`require`, with `include_once`'s repeat rule.</p>
         </article>
-        <article class="doc-entry" id="doc-language-construct-7">
-          <h3><a class="doc-anchor" href="#doc-language-construct-7">#</a> <code>eval</code></h3>
+        <article class="doc-entry" id="doc-language-construct-8">
+          <h3><a class="doc-anchor" href="#doc-language-construct-8">#</a> <code>eval</code></h3>
           <pre><code class="lang-php">eval(string $code): mixed</code></pre>
           <p>Compiles and runs `$code` (PHP without an opening tag) in the current scope and evaluates to its `return` value, or null. The code is named `&lt;file&gt;(&lt;line&gt;) : eval()'d code` in diagnostics, traces and `__FILE__`, and a syntax error in it throws `ParseError`.</p>
           <pre><code class="lang-php">$x = 2; echo eval('return $x * 21;');   // =&gt; 42</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-8">
-          <h3><a class="doc-anchor" href="#doc-language-construct-8">#</a> <code>exit</code></h3>
+        <article class="doc-entry" id="doc-language-construct-9">
+          <h3><a class="doc-anchor" href="#doc-language-construct-9">#</a> <code>exit</code></h3>
           <pre><code class="lang-php">exit[(string|int $status = 0)]: never   //  also spelled `die`</code></pre>
           <p>Ends the request where it stands. Both the parentheses and the argument are optional, which is what keeps `exit` a construct even though PHP 8.4 also registered it as a callable function (`function_exists("exit")` is true, and `$f = "exit"; $f(3);` works). An INT becomes the process exit status, taken modulo 256 — `exit(300)` leaves 44 and `exit(-1)` leaves 255. A STRING is written to output and the status is 0. A bool or float narrows to int, a float with a fraction raising `Implicit conversion from float … to int loses precision`; an explicit null is deprecated and reads as 0; anything else is a `TypeError`. The unwind is not catchable and does not run a `finally` — `try { exit(5); } finally { echo "fin"; }` prints nothing — but open output buffers are still flushed on the way out.</p>
           <pre><code class="lang-php">echo "a"; exit(3);   // =&gt; a, exit status 3</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-9">
-          <h3><a class="doc-anchor" href="#doc-language-construct-9">#</a> <code>die</code></h3>
+        <article class="doc-entry" id="doc-language-construct-10">
+          <h3><a class="doc-anchor" href="#doc-language-construct-10">#</a> <code>die</code></h3>
           <pre><code class="lang-php">die[(string|int $status = 0)]: never</code></pre>
           <p>The alternative spelling of `exit`, folded onto it by the scanner: the two are one construct, so a `die()` argument PHP rejects is reported against `exit()` and a syntax error on `die` names the `exit` token. See `exit` for the semantics.</p>
           <pre><code class="lang-php">die("bye");   // =&gt; bye, exit status 0</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-10">
-          <h3><a class="doc-anchor" href="#doc-language-construct-10">#</a> <code>isset</code></h3>
+        <article class="doc-entry" id="doc-language-construct-11">
+          <h3><a class="doc-anchor" href="#doc-language-construct-11">#</a> <code>isset</code></h3>
           <pre><code class="lang-php">isset($var[, $var …]): bool</code></pre>
           <p>True when every argument is set and not null, staying quiet about undefined variables and missing keys — asking is never an error, so even an unreachable private property is simply `false` rather than a fatal. On an OBJECT PROPERTY it consults `__isset` and stops there: it never reads a value, so `isset($o-&gt;p)` is true whenever `__isset` says so even if `__get` would answer null.</p>
           <pre><code class="lang-php">$a = 1; echo isset($a) ? "y" : "n";   // =&gt; y</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-11">
-          <h3><a class="doc-anchor" href="#doc-language-construct-11">#</a> <code>empty</code></h3>
+        <article class="doc-entry" id="doc-language-construct-12">
+          <h3><a class="doc-anchor" href="#doc-language-construct-12">#</a> <code>empty</code></h3>
           <pre><code class="lang-php">empty($var): bool</code></pre>
           <p>True when the argument is falsey or unset, raising no notice for an undefined name, so `empty("0")`, `empty([])`, and `empty(null)` are all true. On an OBJECT PROPERTY it sits between `isset` and `??`: it wants a value, but will not read one through `__get` unless `__isset` vouched for the property first. A class with `__get` and no `__isset` is therefore `empty()` without `__get` ever being called, while `$o-&gt;p ?? "d"` on that same class does call it.</p>
           <pre><code class="lang-php">echo empty(0) ? "y" : "n";   // =&gt; y</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-12">
-          <h3><a class="doc-anchor" href="#doc-language-construct-12">#</a> <code>unset</code></h3>
+        <article class="doc-entry" id="doc-language-construct-13">
+          <h3><a class="doc-anchor" href="#doc-language-construct-13">#</a> <code>unset</code></h3>
           <pre><code class="lang-php">unset($var[, $var …]): void</code></pre>
           <p>Removes variables, array elements and object properties. Like `isset`, it is a construct rather than a call, so an index path such as `$a[$k]` is unset in place rather than being evaluated to a value first. `unset($o-&gt;p)` removes the property outright — a later read of it goes through `__get` as for any property that is not there — or calls `__unset` when the property is unreachable or absent and the class defines one. Unsetting a property that is not there is not an error; unsetting one that is out of reach, with no `__unset` to take it, throws `Error: Cannot access private property C::$p`.</p>
           <pre><code class="lang-php">$a = [1, 2]; unset($a[0]); echo count($a);   // =&gt; 1</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-13">
-          <h3><a class="doc-anchor" href="#doc-language-construct-13">#</a> <code>#[Attr]</code></h3>
+        <article class="doc-entry" id="doc-language-construct-14">
+          <h3><a class="doc-anchor" href="#doc-language-construct-14">#</a> <code>#[Attr]</code></h3>
           <pre><code class="lang-php">#[Name], #[Name(args)], #[Ns\Name] …   //  before a class, function, method, property, class constant, enum case, or parameter</code></pre>
           <p>An attribute group: declarative metadata attached to the declaration that follows. It is NOT a comment — `#[` and `#` are different tokens, and lexing `#[Attr] class C {}` as a comment would delete the declaration. Arguments are scanned for bracket balance and discarded, except `#[\Deprecated]`'s literal `message` and `since`: a function or method carrying it raises `Function f() is deprecated[ since S][, M]` (`E_USER_DEPRECATED`) when called, before its arguments are bound. DIVERGENCE: attributes are not reflectable (`ReflectionAttribute` does not exist); only `#[AllowDynamicProperties]` and `#[\Deprecated]` change behaviour.</p>
           <pre><code class="lang-php">#[Attr(1)] class C { #[Attr] public $v = 7; } echo (new C)-&gt;v;   // =&gt; 7</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-14">
-          <h3><a class="doc-anchor" href="#doc-language-construct-14">#</a> <code>#[AllowDynamicProperties]</code></h3>
+        <article class="doc-entry" id="doc-language-construct-15">
+          <h3><a class="doc-anchor" href="#doc-language-construct-15">#</a> <code>#[AllowDynamicProperties]</code></h3>
           <pre><code class="lang-php">#[AllowDynamicProperties] class C { … }</code></pre>
           <p>Opts a class out of the PHP 8.2 `Deprecated: Creation of dynamic property C::$p is deprecated` notice, which otherwise fires the first time a property no class in the chain declares is written. The opt-out is INHERITED by subclasses. `stdClass` is exempt without it, as is any property the class (or an ancestor) declares — including one promoted from a constructor parameter. The name resolves like any class name, so inside a namespace it is written `#[\AllowDynamicProperties]` or imported; an unqualified one there, or `#[Ns\AllowDynamicProperties]`, is a different, inert attribute.</p>
           <pre><code class="lang-php">#[AllowDynamicProperties] class C {} $c = new C; $c-&gt;x = 1; echo $c-&gt;x;   // =&gt; 1</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-15">
-          <h3><a class="doc-anchor" href="#doc-language-construct-15">#</a> <code>rust { … }</code></h3>
+        <article class="doc-entry" id="doc-language-construct-16">
+          <h3><a class="doc-anchor" href="#doc-language-construct-16">#</a> <code>rust { … }</code></h3>
           <pre><code class="lang-php">rust { pub extern "C" fn name(args) -&gt; ty { … } }</code></pre>
           <p>Inline Rust FFI. The block is lifted out before lexing and replaced with a `__rust_compile(…)` call carrying the base64-encoded body; every `pub extern "C"` function it exports becomes callable from PHP as a bareword. Unique to phplang — reference PHP has no such construct.</p>
           <pre><code class="lang-php">rust { pub extern "C" fn add(a: i64, b: i64) -&gt; i64 { a + b } }
 echo add(2, 3);   // =&gt; 5</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-16">
-          <h3><a class="doc-anchor" href="#doc-language-construct-16">#</a> <code>__LINE__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-17">
+          <h3><a class="doc-anchor" href="#doc-language-construct-17">#</a> <code>__LINE__</code></h3>
           <pre><code class="lang-php">__LINE__: int</code></pre>
           <p>The line the constant is WRITTEN on, resolved by the parse rather than looked up at run time. A function reporting `__LINE__` therefore reports where the constant stands inside it, not the line it was called from.</p>
           <pre><code class="lang-php">echo __LINE__;   // =&gt; 1</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-17">
-          <h3><a class="doc-anchor" href="#doc-language-construct-17">#</a> <code>__FILE__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-18">
+          <h3><a class="doc-anchor" href="#doc-language-construct-18">#</a> <code>__FILE__</code></h3>
           <pre><code class="lang-php">__FILE__: string</code></pre>
           <p>The name of the file the code was compiled from. For the main script that is whatever the ENTRY POINT called it: a named file is its resolved path, `php -r` code is `Command line code`, and a script on standard input is `Standard input code`. Code loaded by `include` names its resolved path, and `eval()`'d code `&lt;file&gt;(&lt;line&gt;) : eval()'d code`. It is the same name every diagnostic quotes, so the two can never disagree.</p>
           <pre><code class="lang-php">echo __FILE__;   // =&gt; Command line code</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-18">
-          <h3><a class="doc-anchor" href="#doc-language-construct-18">#</a> <code>__DIR__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-19">
+          <h3><a class="doc-anchor" href="#doc-language-construct-19">#</a> <code>__DIR__</code></h3>
           <pre><code class="lang-php">__DIR__: string</code></pre>
           <p>The directory part of `__FILE__`. Code with no file behind it — `php -r`, or a script on standard input — has no directory to report, and answers the working directory instead, as the reference does.</p>
           <pre><code class="lang-php">var_dump(__DIR__ === getcwd());   // =&gt; bool(true)</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-19">
-          <h3><a class="doc-anchor" href="#doc-language-construct-19">#</a> <code>__FUNCTION__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-20">
+          <h3><a class="doc-anchor" href="#doc-language-construct-20">#</a> <code>__FUNCTION__</code></h3>
           <pre><code class="lang-php">__FUNCTION__: string</code></pre>
           <p>The enclosing function's name, or `""` at file scope. A CLOSURE has no name of its own, so PHP 8.4 builds it one out of the scope the closure was written in: `{closure:&lt;scope&gt;:&lt;line&gt;}`, where the scope is `__FILE__` at file scope, `f()` inside a function, `C::m()` inside a method — and the closure's own name when closures nest, so the two compose.</p>
           <pre><code class="lang-php">function g() { echo __FUNCTION__; } g();   // =&gt; g</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-20">
-          <h3><a class="doc-anchor" href="#doc-language-construct-20">#</a> <code>__CLASS__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-21">
+          <h3><a class="doc-anchor" href="#doc-language-construct-21">#</a> <code>__CLASS__</code></h3>
           <pre><code class="lang-php">__CLASS__: string</code></pre>
           <p>The class the code was WRITTEN in, or `""` outside one — so an inherited method reports the class that declared it, not the subclass the call arrived through. Two cases are answered from the running frame instead, because a parse cannot settle them: inside a TRAIT method it is the class that used the trait (one trait, many users), and inside an anonymous class it is the generated `class@anonymous` name `get_class` reports. A named function declared inside a method body belongs to no class and reports `""`.</p>
           <pre><code class="lang-php">class C { function m() { echo __CLASS__; } } class D extends C {} (new D)-&gt;m();   // =&gt; C</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-21">
-          <h3><a class="doc-anchor" href="#doc-language-construct-21">#</a> <code>__METHOD__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-22">
+          <h3><a class="doc-anchor" href="#doc-language-construct-22">#</a> <code>__METHOD__</code></h3>
           <pre><code class="lang-php">__METHOD__: string</code></pre>
           <p>`Class::method` for a method, and just the name for a free function — there is no `::` half to prepend outside a class. A trait's method reports the TRAIT (`T::tm`) even though `__CLASS__` in the same body reports the using class. Inside a closure it is the closure's name, the same string `__FUNCTION__` gives.</p>
           <pre><code class="lang-php">class C { function m() { echo __METHOD__; } } (new C)-&gt;m();   // =&gt; C::m</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-22">
-          <h3><a class="doc-anchor" href="#doc-language-construct-22">#</a> <code>__NAMESPACE__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-23">
+          <h3><a class="doc-anchor" href="#doc-language-construct-23">#</a> <code>__NAMESPACE__</code></h3>
           <pre><code class="lang-php">__NAMESPACE__: string</code></pre>
           <p>The enclosing `namespace` declaration in full — `A\B` — and `""` with no declaration or inside `namespace { }`.</p>
           <pre><code class="lang-php">namespace A\B; echo __NAMESPACE__;   // =&gt; A\B</code></pre>
         </article>
-        <article class="doc-entry" id="doc-language-construct-23">
-          <h3><a class="doc-anchor" href="#doc-language-construct-23">#</a> <code>__TRAIT__</code></h3>
+        <article class="doc-entry" id="doc-language-construct-24">
+          <h3><a class="doc-anchor" href="#doc-language-construct-24">#</a> <code>__TRAIT__</code></h3>
           <pre><code class="lang-php">__TRAIT__: string</code></pre>
           <p>The enclosing `trait` declaration's name, and `""` everywhere else — including inside a class that merely USES the trait, once the method is being read as part of that class's own body.</p>
           <pre><code class="lang-php">trait T { function t() { echo __TRAIT__; } } class C { use T; } (new C)-&gt;t();   // =&gt; T</code></pre>
@@ -2210,7 +2216,7 @@ catch (UnhandledMatchError $e) { echo $e-&gt;getMessage(); }   // =&gt; Unhandle
     getTimezone  setTimezone  setDate  setISODate  setTime  setTimestamp  setMicrosecond
     static createFromFormat  createFromImmutable  createFromInterface  createFromTimestamp  getLastErrors
 }</code></pre>
-          <p>A mutable date and time with microseconds and a zone (an identifier, an offset, or an abbreviation). Each method is a shell over a port of its `php_date.c` routine; the state is the `date`/`timezone_type`/`timezone` properties the reference shows, so `var_dump`, `json_encode`, `serialize` and `clone` agree with it, and two dates compare by instant. A string the scanner refuses throws `DateMalformedStringException`. DIVERGENCE: only fixed-offset zone identifiers resolve (no tz database).</p>
+          <p>A mutable date and time with microseconds and a zone (an identifier, an offset, or an abbreviation). Each method is a shell over a port of its `php_date.c` routine; the state is the `date`/`timezone_type`/`timezone` properties the reference shows, so `var_dump`, `json_encode`, `serialize` and `clone` agree with it, and two dates compare by instant. A string the scanner refuses throws `DateMalformedStringException`.</p>
           <pre><code class="lang-php">$d = new DateTime("2024-01-31"); echo $d-&gt;modify("+1 month")-&gt;format("Y-m-d");   // =&gt; 2024-03-02</code></pre>
         </article>
         <article class="doc-entry" id="doc-prelude-class-27">
@@ -2230,7 +2236,7 @@ echo $a-&gt;getTimestamp(), " ", $b-&gt;getTimestamp();   // =&gt; 0 86400</code
     __construct(string $timezone)
     getName(): string   getOffset(DateTimeInterface $datetime): int
 }</code></pre>
-          <p>A zone: an identifier, a `±HH:MM` offset, or an abbreviation (`EST`), parsed by timelib's `timelib_parse_zone`; its state is the `timezone_type`/`timezone` properties the reference shows. An unknown zone throws `DateInvalidTimeZoneException`. DIVERGENCE: only fixed-offset identifiers resolve (no tz database).</p>
+          <p>A zone: an identifier, a `±HH:MM` offset, or an abbreviation (`EST`), parsed by timelib's `timelib_parse_zone`; its state is the `timezone_type`/`timezone` properties the reference shows. An unknown zone throws `DateInvalidTimeZoneException`.</p>
           <pre><code class="lang-php">echo (new DateTimeZone("+05:30"))-&gt;getOffset(new DateTime("@0"));   // =&gt; 19800</code></pre>
         </article>
         <article class="doc-entry" id="doc-prelude-class-29">
@@ -2521,7 +2527,18 @@ $h = new H; $h-&gt;insert(3); $h-&gt;insert(9); echo $h-&gt;extract();   // =&gt
           <pre><code class="lang-php">$c = hash_init("sha256"); var_dump($c);   // =&gt; object(HashContext)#1 (1) { ["algo"]=&gt; string(6) "sha256" }</code></pre>
         </article>
         <article class="doc-entry" id="doc-prelude-class-60">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-60">#</a> <code>ReflectionClass</code></h3>
+          <h3><a class="doc-anchor" href="#doc-prelude-class-60">#</a> <code>Fiber</code></h3>
+          <pre><code class="lang-php">final class Fiber {
+    __construct(callable $callback)
+    start(mixed ...$args)  resume(mixed $value = null)  throw(Throwable $exception)
+    isStarted()  isSuspended()  isRunning()  isTerminated()  getReturn()
+    static suspend(mixed $value = null)  static getCurrent(): ?Fiber
+}</code></pre>
+          <p>A call stack of its own that runs until `Fiber::suspend()`, from any depth of calls, hands a value to whatever started or resumed it. `resume($v)` makes that `suspend()` answer `$v`, `throw($e)` makes it throw `$e`, and an exception the callback does not catch is thrown at the `start()`, `resume()` or `throw()` that was running it. Misuse is a `FiberError`. A fiber still suspended at request end is unwound: its `finally` blocks run, no `catch` does.</p>
+          <pre><code class="lang-php">$f = new Fiber(function ($x) { $y = Fiber::suspend($x * 2); return "got $y"; }); echo $f-&gt;start(5); $f-&gt;resume("hi"); echo " ", $f-&gt;getReturn();   // =&gt; 10 got hi</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-prelude-class-61">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-61">#</a> <code>ReflectionClass</code></h3>
           <pre><code class="lang-php">class ReflectionClass {
     public string $name;
     __construct(object|string $objectOrClass)
@@ -2536,25 +2553,25 @@ $h = new H; $h-&gt;insert(3); $h-&gt;insert(9); echo $h-&gt;extract();   // =&gt
           <p>A class, interface, trait or enum by name or by instance; `ReflectionException: Class "X" does not exist` otherwise. Methods and properties are listed own first (a trait's included) in declaration order, then each ancestor's not overridden — an ancestor's private members are not inherited — and an abstract class lists its interfaces' methods; constants list an enum's cases first. Made from an object, `hasProperty` also sees its dynamic properties. `getDocComment()` answers the `/** … */` comment the declaration took — the last one before it, unless a `{` or `}` came between or an earlier declaration took it — for a class, function, method, closure, property, constant or enum case, else `false`. `getAttributes()` answers `ReflectionAttribute`s. DIVERGENCE: `getFileName()` answers `false`, and there is no `__toString()`.</p>
           <pre><code class="lang-php">class A { public $x = 1; } echo (new ReflectionClass("A"))-&gt;getProperties()[0]-&gt;name;   // =&gt; x</code></pre>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-61">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-61">#</a> <code>ReflectionObject</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-62">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-62">#</a> <code>ReflectionObject</code></h3>
           <pre><code class="lang-php">class ReflectionObject extends ReflectionClass { __construct(object $object) }</code></pre>
           <p>`ReflectionClass` made from an instance.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-62">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-62">#</a> <code>ReflectionAttribute</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-63">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-63">#</a> <code>ReflectionAttribute</code></h3>
           <pre><code class="lang-php">final class ReflectionAttribute { const IS_INSTANCEOF = 2; getName()  getArguments()  getTarget()  isRepeated()  newInstance() }</code></pre>
           <p>One `#[…]` attribute of a class, function, method, closure, property, class constant, enum case or parameter, as that declaration's `getAttributes(?string $name = null, int $flags = 0)` lists them — filtered to one name, or with `IS_INSTANCEOF` to the subclasses of one (`Error: Class "X" not found` if it does not exist); any other flag is `ValueError: …::getAttributes(): Argument #2 ($flags) must be a valid attribute filter flag`. `getArguments()` evaluates the arguments when asked, in the declaring class's scope, positional then named. `newInstance()` refuses a missing class (`Attribute class "X" not found`), a class without `#[Attribute]` (`Attempting to use non-attribute class "X" as attribute`), a target its flags exclude (`Attribute "X" cannot target method (allowed targets: class)`) and a repeat without `IS_REPEATABLE` (`Attribute "X" must not be repeated`). The internal attribute classes (`Attribute`, `Deprecated`, `Override`, `SensitiveParameter`, `AllowDynamicProperties`, `ReturnTypeWillChange`, `NoDiscard`) carry their reference flags.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-63">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-63">#</a> <code>ReflectionEnum</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-64">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-64">#</a> <code>ReflectionEnum</code></h3>
           <pre><code class="lang-php">class ReflectionEnum extends ReflectionClass { isBacked()  getCases()  hasCase()  getCase() }
 class ReflectionEnumUnitCase extends ReflectionClassConstant { getEnum()  getValue() }
 class ReflectionEnumBackedCase extends ReflectionEnumUnitCase { getBackingValue() }</code></pre>
           <p>`ReflectionClass` of an enum; `ReflectionException` for anything else. `getCases()` and `getCase()` answer `ReflectionEnumUnitCase` (`ReflectionEnumBackedCase` for a backed enum) objects; a constant that is not a case, a missing case, and a pure case asked for as backed are the reference's `ReflectionException`s.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-64">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-64">#</a> <code>ReflectionMethod</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-65">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-65">#</a> <code>ReflectionMethod</code></h3>
           <pre><code class="lang-php">class ReflectionMethod extends ReflectionFunctionAbstract {
     public string $name; public string $class;
     __construct(object|string $objectOrMethod, ?string $method = null)
@@ -2564,8 +2581,8 @@ class ReflectionEnumBackedCase extends ReflectionEnumUnitCase { getBackingValue(
 }</code></pre>
           <p>A method, found along the class's chain (an ancestor's private one included). `invoke` runs it from the declaring class's scope, so a private method can be called; `setAccessible()` has no effect and is deprecated, and the one-argument `"C::m"` constructor is deprecated in favour of `createFromMethodName`, as in 8.5.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-65">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-65">#</a> <code>ReflectionProperty</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-66">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-66">#</a> <code>ReflectionProperty</code></h3>
           <pre><code class="lang-php">class ReflectionProperty {
     public string $name; public string $class;
     __construct(object|string $class, string $property)
@@ -2575,16 +2592,16 @@ class ReflectionEnumBackedCase extends ReflectionEnumUnitCase { getBackingValue(
 }</code></pre>
           <p>A property, read and written from the declaring class's scope so its visibility does not stand in the way. The modifiers carry the write visibility (`protected(set)` for a public readonly property). A one-argument `setValue` on a static property is deprecated, as in 8.5.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-66">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-66">#</a> <code>ReflectionFunction</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-67">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-67">#</a> <code>ReflectionFunction</code></h3>
           <pre><code class="lang-php">class ReflectionFunction extends ReflectionFunctionAbstract {
     __construct(Closure|string $function)
     isInternal()  isClosure()  invoke(...$args)  invokeArgs(array $args)  getClosure()
 }</code></pre>
           <p>A user function, a library function or a closure; `ReflectionException: Function f() does not exist` otherwise. `ReflectionFunctionAbstract` supplies `getName()`, `getShortName()`, `getNamespaceName()`, `getParameters()`, `getNumberOfParameters()`, `getNumberOfRequiredParameters()`, `isVariadic()`, `hasReturnType()` and `getReturnType()`. DIVERGENCE: a library function's return type is read from this corpus's signature, which does not always spell the reference's union.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-67">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-67">#</a> <code>ReflectionParameter</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-68">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-68">#</a> <code>ReflectionParameter</code></h3>
           <pre><code class="lang-php">class ReflectionParameter {
     public string $name;
     getName()  getPosition()  isOptional()  isVariadic()  isPassedByReference()  canBePassedByValue()
@@ -2592,28 +2609,28 @@ class ReflectionEnumBackedCase extends ReflectionEnumUnitCase { getBackingValue(
 }</code></pre>
           <p>One parameter. A parameter is optional once no required one follows it. `getDefaultValue()` evaluates the default where it was declared; a library function's comes from the argument tables.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-68">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-68">#</a> <code>ReflectionNamedType</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-69">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-69">#</a> <code>ReflectionNamedType</code></h3>
           <pre><code class="lang-php">class ReflectionNamedType extends ReflectionType { getName()  isBuiltin()  allowsNull()  __toString() }</code></pre>
           <p>A declared type with one alternative besides `null`: `?I` names `I` and allows null. `self` inside a class names the class. A type of several alternatives is a `ReflectionUnionType`, whose `getTypes()` lists them in the order the type prints in.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-69">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-69">#</a> <code>ReflectionUnionType</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-70">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-70">#</a> <code>ReflectionUnionType</code></h3>
           <pre><code class="lang-php">class ReflectionUnionType extends ReflectionType { getTypes()  allowsNull()  __toString() }</code></pre>
           <p>A union type, printed and listed in the reference's order — class names, then the built-in types in the engine's fixed order, `null` last.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-70">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-70">#</a> <code>ReflectionClassConstant</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-71">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-71">#</a> <code>ReflectionClassConstant</code></h3>
           <pre><code class="lang-php">class ReflectionClassConstant { public string $name; public string $class; getName()  getValue()  getDeclaringClass() }</code></pre>
           <p>One class constant.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-71">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-71">#</a> <code>ReflectionException</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-72">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-72">#</a> <code>ReflectionException</code></h3>
           <pre><code class="lang-php">class ReflectionException extends Exception {}</code></pre>
           <p>What the reflection constructors throw for a name that does not exist.</p>
         </article>
-        <article class="doc-entry" id="doc-prelude-class-72">
-          <h3><a class="doc-anchor" href="#doc-prelude-class-72">#</a> <code>Reflection</code></h3>
+        <article class="doc-entry" id="doc-prelude-class-73">
+          <h3><a class="doc-anchor" href="#doc-prelude-class-73">#</a> <code>Reflection</code></h3>
           <pre><code class="lang-php">class Reflection { static getModifierNames(int $modifiers): array }</code></pre>
           <p>The modifier names, in the reference's order: `abstract`, `final`, the visibility, the write visibility, `static`, `readonly`.</p>
           <pre><code class="lang-php">var_dump(Reflection::getModifierNames(17));   // =&gt; array(2) { [0]=&gt; "public" [1]=&gt; "static" }</code></pre>
@@ -3504,25 +3521,37 @@ strtr(string $string, string $from, string $to): string</code></pre>
           <pre><code class="lang-php">echo strip_tags("&lt;p&gt;hi&lt;/p&gt;");   // =&gt; hi</code></pre>
         </article>
         <article class="doc-entry" id="doc-strings-36">
-          <h3><a class="doc-anchor" href="#doc-strings-36">#</a> <code>mb_strlen</code></h3>
+          <h3><a class="doc-anchor" href="#doc-strings-36">#</a> <code>escapeshellarg</code></h3>
+          <pre><code class="lang-php">escapeshellarg(string $arg): string</code></pre>
+          <p>A port of `php_escape_shell_arg` (POSIX): the argument single-quoted, each `'` written `'\''`. Bytes are walked as `php_mblen` reads them in a UTF-8 locale — a multibyte character is copied whole, a byte that begins none is dropped, and a character cut off at the end of the argument is carried into the next escape call, as the reference's persistent `mbstate_t` carries it. A NUL byte is a `ValueError`.</p>
+          <pre><code class="lang-php">echo escapeshellarg("it's");   // =&gt; 'it'\''s'</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-strings-37">
+          <h3><a class="doc-anchor" href="#doc-strings-37">#</a> <code>escapeshellcmd</code></h3>
+          <pre><code class="lang-php">escapeshellcmd(string $command): string</code></pre>
+          <p>A port of `php_escape_shell_cmd` (POSIX): each of ``#&amp;;`|*?~&lt;&gt;^()[]{}$\`` and newline gets a backslash; a quote does not when a matching quote follows it, and a later quote of the same kind closes that pair. Multibyte handling and the NUL refusal are `escapeshellarg`'s.</p>
+          <pre><code class="lang-php">echo escapeshellcmd("ls; rm");   // =&gt; ls\; rm</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-strings-38">
+          <h3><a class="doc-anchor" href="#doc-strings-38">#</a> <code>mb_strlen</code></h3>
           <pre><code class="lang-php">mb_strlen(string $string): int</code></pre>
           <p>The number of Unicode CODEPOINTS, the multibyte counterpart of `strlen`. The `$encoding` argument is accepted and ignored — phplang strings are always UTF-8.</p>
           <pre><code class="lang-php">echo mb_strlen("héllo");   // =&gt; 5</code></pre>
         </article>
-        <article class="doc-entry" id="doc-strings-37">
-          <h3><a class="doc-anchor" href="#doc-strings-37">#</a> <code>mb_strtoupper</code></h3>
+        <article class="doc-entry" id="doc-strings-39">
+          <h3><a class="doc-anchor" href="#doc-strings-39">#</a> <code>mb_strtoupper</code></h3>
           <pre><code class="lang-php">mb_strtoupper(string $string): string</code></pre>
           <p>Full Unicode uppercase, which can change the string's length (German sharp s becomes `SS`). The `$encoding` argument is ignored.</p>
           <pre><code class="lang-php">echo mb_strtoupper("héllo");   // =&gt; HÉLLO</code></pre>
         </article>
-        <article class="doc-entry" id="doc-strings-38">
-          <h3><a class="doc-anchor" href="#doc-strings-38">#</a> <code>mb_strtolower</code></h3>
+        <article class="doc-entry" id="doc-strings-40">
+          <h3><a class="doc-anchor" href="#doc-strings-40">#</a> <code>mb_strtolower</code></h3>
           <pre><code class="lang-php">mb_strtolower(string $string): string</code></pre>
           <p>Full Unicode lowercase. The `$encoding` argument is ignored.</p>
           <pre><code class="lang-php">echo mb_strtolower("HÉLLO");   // =&gt; héllo</code></pre>
         </article>
-        <article class="doc-entry" id="doc-strings-39">
-          <h3><a class="doc-anchor" href="#doc-strings-39">#</a> <code>mb_substr</code></h3>
+        <article class="doc-entry" id="doc-strings-41">
+          <h3><a class="doc-anchor" href="#doc-strings-41">#</a> <code>mb_substr</code></h3>
           <pre><code class="lang-php">mb_substr(string $string, int $start, ?int $length = null): string</code></pre>
           <p>Codepoint-aware substring. A negative start counts from the end, a negative length omits that many trailing codepoints, and the end is clamped. The `$encoding` argument is ignored.</p>
           <pre><code class="lang-php">echo mb_substr("héllo", 1, 3);   // =&gt; éll</code></pre>
@@ -4969,13 +4998,13 @@ echo implode(",", array_keys($a));   // =&gt; a,b</code></pre>
         <article class="doc-entry" id="doc-date-and-time-2">
           <h3><a class="doc-anchor" href="#doc-date-and-time-2">#</a> <code>mktime</code></h3>
           <pre><code class="lang-php">mktime(int $hour = ?, int $minute = ?, int $second = ?, int $month = ?, int $day = ?, int $year = ?): int|false</code></pre>
-          <p>Builds a timestamp in UTC ONLY, with each omitted field defaulting to the corresponding component of the current UTC time. Out-of-range fields normalize (month 13 rolls to next January, day 0 to the previous month's last day), and two-digit years map 0-69 to 2000-2069 and 70-100 to 1970-2000. DIVERGENCE: an overflow returns `false` rather than a far-future timestamp.</p>
+          <p>Builds a timestamp from a wall-clock time in the default zone, each omitted field being now's. Out-of-range fields normalize (month 13 rolls to next January, day 0 to the previous month's last day), and two-digit years map 0-69 to 2000-2069 and 70-100 to 1970-2000.</p>
           <pre><code class="lang-php">echo mktime(0, 0, 0, 1, 1, 1970);   // =&gt; 0</code></pre>
         </article>
         <article class="doc-entry" id="doc-date-and-time-3">
           <h3><a class="doc-anchor" href="#doc-date-and-time-3">#</a> <code>gmmktime</code></h3>
           <pre><code class="lang-php">gmmktime(int $hour = ?, int $minute = ?, int $second = ?, int $month = ?, int $day = ?, int $year = ?): int|false</code></pre>
-          <p>Shares the `mktime` arm and is therefore identical to it.</p>
+          <p>As `mktime`, but the fields are a UTC time.</p>
           <pre><code class="lang-php">echo gmmktime(0, 0, 0, 1, 1, 1970);   // =&gt; 0</code></pre>
         </article>
         <article class="doc-entry" id="doc-date-and-time-4">
@@ -5011,25 +5040,31 @@ echo implode(",", array_keys($a));   // =&gt; a,b</code></pre>
         <article class="doc-entry" id="doc-date-and-time-9">
           <h3><a class="doc-anchor" href="#doc-date-and-time-9">#</a> <code>strtotime</code></h3>
           <pre><code class="lang-php">strtotime(string $datetime, ?int $baseTimestamp = null): int|false</code></pre>
-          <p>timelib's free-form scanner, ported rule for rule: ISO, American, textual and pointed dates, 12- and 24-hour times, `@&lt;seconds&gt;[.&lt;fraction&gt;]`, zone offsets and abbreviations, ISO weeks, relative offsets (`+1 week 2 days`, `3 days ago`, `+5 weekdays`), weekday and "first/last … of" phrases, `next`/`last`/`this`. Holes are filled from the base timestamp in the default zone. `false` when the scanner reports an error. DIVERGENCE: a zone identifier resolves only when its offset is fixed (no tz database).</p>
+          <p>timelib's free-form scanner, ported rule for rule: ISO, American, textual and pointed dates, 12- and 24-hour times, `@&lt;seconds&gt;[.&lt;fraction&gt;]`, zone offsets and abbreviations, ISO weeks, relative offsets (`+1 week 2 days`, `3 days ago`, `+5 weekdays`), weekday and "first/last … of" phrases, `next`/`last`/`this`. Holes are filled from the base timestamp in the default zone. `false` when the scanner reports an error.</p>
           <pre><code class="lang-php">echo date("Y-m-d", strtotime("last friday of next month", 0));   // =&gt; 1970-02-27</code></pre>
         </article>
         <article class="doc-entry" id="doc-date-and-time-10">
           <h3><a class="doc-anchor" href="#doc-date-and-time-10">#</a> <code>getdate</code></h3>
           <pre><code class="lang-php">getdate(int $timestamp = time()): array</code></pre>
-          <p>A UTC-computed map with the keys `seconds minutes hours mday wday mon year yday weekday month` plus the integer key `0` holding the timestamp. DIVERGENCE: only key `0` is numeric — PHP's other numeric indices are absent.</p>
+          <p>The date's components in the default zone, under `seconds minutes hours mday wday mon year yday weekday month`, plus the integer key `0` holding the timestamp.</p>
           <pre><code class="lang-php">echo getdate(0)["year"], getdate(0)["weekday"];   // =&gt; 1970Thursday</code></pre>
         </article>
         <article class="doc-entry" id="doc-date-and-time-11">
-          <h3><a class="doc-anchor" href="#doc-date-and-time-11">#</a> <code>date_default_timezone_set</code></h3>
-          <pre><code class="lang-php">date_default_timezone_set(string $timezoneId): true</code></pre>
-          <p>Stores the name and ALWAYS returns true. A fixed-offset zone (`UTC`, `Etc/GMT+5`) then shifts the date functions; any other name is computed as UTC. DIVERGENCE: an unknown name is not rejected (PHP returns false), and a zone with transitions cannot be honoured without a tz database.</p>
-          <pre><code class="lang-php">var_dump(date_default_timezone_set("America/New_York"));   // =&gt; bool(true)</code></pre>
+          <h3><a class="doc-anchor" href="#doc-date-and-time-11">#</a> <code>localtime</code></h3>
+          <pre><code class="lang-php">localtime(?int $timestamp = null, bool $associative = false): array</code></pre>
+          <p>C's `struct tm` in the default zone: seconds, minutes, hours, day, month from 0, years since 1900, weekday, day of the year, and the DST flag; with `$associative`, under the `tm_*` names.</p>
+          <pre><code class="lang-php">echo implode(",", localtime(0));   // =&gt; 0,0,0,1,0,70,4,0,0</code></pre>
         </article>
         <article class="doc-entry" id="doc-date-and-time-12">
-          <h3><a class="doc-anchor" href="#doc-date-and-time-12">#</a> <code>date_default_timezone_get</code></h3>
+          <h3><a class="doc-anchor" href="#doc-date-and-time-12">#</a> <code>date_default_timezone_set</code></h3>
+          <pre><code class="lang-php">date_default_timezone_set(string $timezoneId): bool</code></pre>
+          <p>Sets the zone every date function computes in, ahead of the `date.timezone` setting. An identifier the zone database does not hold raises a notice and returns `false`.</p>
+          <pre><code class="lang-php">var_dump(date_default_timezone_set("America/New_York"));   // =&gt; bool(true)</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-date-and-time-13">
+          <h3><a class="doc-anchor" href="#doc-date-and-time-13">#</a> <code>date_default_timezone_get</code></h3>
           <pre><code class="lang-php">date_default_timezone_get(): string</code></pre>
-          <p>The name last stored, defaulting to `UTC`. It round-trips whatever string was set, valid or not.</p>
+          <p>The zone set, else the `date.timezone` setting, else `UTC`, in the spelling it was given.</p>
           <pre><code class="lang-php">echo date_default_timezone_get();   // =&gt; UTC</code></pre>
         </article>
       </section>
@@ -5171,7 +5206,7 @@ echo implode(",", array_keys($a));   // =&gt; a,b</code></pre>
         <article class="doc-entry" id="doc-date-and-time-object-api-23">
           <h3><a class="doc-anchor" href="#doc-date-and-time-object-api-23">#</a> <code>timezone_open</code></h3>
           <pre><code class="lang-php">timezone_open(string $timezone): DateTimeZone|false</code></pre>
-          <p>`new DateTimeZone($timezone)`, except that an unknown zone warns and returns `false`. DIVERGENCE: only fixed-offset identifiers resolve (no tz database).</p>
+          <p>`new DateTimeZone($timezone)`, except that an unknown zone warns and returns `false`.</p>
           <pre><code class="lang-php">echo timezone_open("-0330")-&gt;getName();   // =&gt; -03:30</code></pre>
         </article>
         <article class="doc-entry" id="doc-date-and-time-object-api-24">
@@ -5185,6 +5220,42 @@ echo implode(",", array_keys($a));   // =&gt; a,b</code></pre>
           <pre><code class="lang-php">timezone_offset_get(DateTimeZone $object, DateTimeInterface $datetime): int</code></pre>
           <p>The zone's offset from UTC in seconds at `$datetime`.</p>
           <pre><code class="lang-php">echo timezone_offset_get(timezone_open("+01:00"), date_create("@0"));   // =&gt; 3600</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-date-and-time-object-api-26">
+          <h3><a class="doc-anchor" href="#doc-date-and-time-object-api-26">#</a> <code>timezone_transitions_get</code></h3>
+          <pre><code class="lang-php">timezone_transitions_get(DateTimeZone $object, int $timestampBegin = PHP_INT_MIN, int $timestampEnd = 2147483647): array|false</code></pre>
+          <p>Every change of offset between two instants, headed by what was in force at the first; each entry has `ts`, `time`, `offset`, `isdst` and `abbr`. `false` for an offset or an abbreviation.</p>
+          <pre><code class="lang-php">echo timezone_transitions_get(timezone_open("Europe/Paris"), 1700000000)[1]["time"];   // =&gt; 2024-03-31T01:00:00+00:00</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-date-and-time-object-api-27">
+          <h3><a class="doc-anchor" href="#doc-date-and-time-object-api-27">#</a> <code>timezone_location_get</code></h3>
+          <pre><code class="lang-php">timezone_location_get(DateTimeZone $object): array|false</code></pre>
+          <p>The `country_code`, `latitude`, `longitude` and `comments` of an identifier; `false` for an offset or an abbreviation.</p>
+          <pre><code class="lang-php">echo timezone_location_get(timezone_open("Asia/Tokyo"))["country_code"];   // =&gt; JP</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-date-and-time-object-api-28">
+          <h3><a class="doc-anchor" href="#doc-date-and-time-object-api-28">#</a> <code>timezone_identifiers_list</code></h3>
+          <pre><code class="lang-php">timezone_identifiers_list(int $timezoneGroup = DateTimeZone::ALL, ?string $countryCode = null): array</code></pre>
+          <p>The identifiers of the `DateTimeZone` groups given, of one country (`PER_COUNTRY`), or with the backward-compatible ones too (`ALL_WITH_BC`).</p>
+          <pre><code class="lang-php">echo implode(",", timezone_identifiers_list(DateTimeZone::PER_COUNTRY, "JP"));   // =&gt; Asia/Tokyo</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-date-and-time-object-api-29">
+          <h3><a class="doc-anchor" href="#doc-date-and-time-object-api-29">#</a> <code>timezone_abbreviations_list</code></h3>
+          <pre><code class="lang-php">timezone_abbreviations_list(): array</code></pre>
+          <p>timelib's abbreviation table: under each lowercase abbreviation, its `dst`, `offset` and `timezone_id` rows.</p>
+          <pre><code class="lang-php">echo timezone_abbreviations_list()["cet"][0]["offset"];   // =&gt; 3600</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-date-and-time-object-api-30">
+          <h3><a class="doc-anchor" href="#doc-date-and-time-object-api-30">#</a> <code>timezone_name_from_abbr</code></h3>
+          <pre><code class="lang-php">timezone_name_from_abbr(string $abbr, int $utcOffset = -1, int $isDST = -1): string|false</code></pre>
+          <p>The identifier an abbreviation stands for, preferring one with the offset given; for an unknown abbreviation, one with that offset and DST flag.</p>
+          <pre><code class="lang-php">echo timezone_name_from_abbr("", 3600, 0);   // =&gt; Europe/Paris</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-date-and-time-object-api-31">
+          <h3><a class="doc-anchor" href="#doc-date-and-time-object-api-31">#</a> <code>timezone_version_get</code></h3>
+          <pre><code class="lang-php">timezone_version_get(): string</code></pre>
+          <p>The version of the embedded zone database.</p>
+          <pre><code class="lang-php">var_dump(is_numeric(timezone_version_get()));   // =&gt; bool(true)</code></pre>
         </article>
       </section>
 
@@ -5486,7 +5557,7 @@ echo count(file("/tmp/php_ref.txt", FILE_IGNORE_NEW_LINES));   // =&gt; 2</code>
         <article class="doc-entry" id="doc-filesystem-28">
           <h3><a class="doc-anchor" href="#doc-filesystem-28">#</a> <code>fnmatch</code></h3>
           <pre><code class="lang-php">fnmatch(string $pattern, string $filename, int $flags = 0): bool</code></pre>
-          <p>A port of the reference libc matcher over the whole string: `*`, `?`, `[…]` ranges, `!`/`^` negation, `[:class:]` names and backslash escapes. `FNM_NOESCAPE`, `FNM_PATHNAME`, `FNM_PERIOD` and `FNM_CASEFOLD` are all honoured (case folding is ASCII-only). An unterminated bracket or a trailing backslash matches nothing.</p>
+          <p>A port of the reference libc matcher over the whole string: `*`, `?`, `[…]` ranges, `!`/`^` negation, `[:class:]` names and backslash escapes. `FNM_NOESCAPE`, `FNM_PATHNAME`, `FNM_PERIOD` and `FNM_CASEFOLD` are all honoured (case folding is ASCII-only). A trailing backslash matches nothing; an unterminated bracket follows the platform libc (a literal `[` with glibc on Linux, no match on macOS).</p>
           <pre><code class="lang-php">var_dump(fnmatch("*.txt", "a.txt"));   // =&gt; bool(true)</code></pre>
         </article>
         <article class="doc-entry" id="doc-filesystem-29">
@@ -5564,125 +5635,131 @@ echo count(file("/tmp/php_ref.txt", FILE_IGNORE_NEW_LINES));   // =&gt; 2</code>
           <pre><code class="lang-php">$t = tmpfile(); fwrite($t, "hi"); rewind($t); echo fread($t, 2);   // =&gt; hi</code></pre>
         </article>
         <article class="doc-entry" id="doc-file-streams-3">
-          <h3><a class="doc-anchor" href="#doc-file-streams-3">#</a> <code>fread</code></h3>
+          <h3><a class="doc-anchor" href="#doc-file-streams-3">#</a> <code>readline</code></h3>
+          <pre><code class="lang-php">readline(?string $prompt = null): string|false</code></pre>
+          <p>One line of standard input without its newline, or `false` once input is exhausted. Reads the source directly rather than through `STDIN`'s buffer. The prompt is written only when standard input is a terminal, as libedit does; there is no line editing or history.</p>
+          <pre><code class="lang-php">$line = readline();   // stdin "hi\n" =&gt; "hi"</code></pre>
+        </article>
+        <article class="doc-entry" id="doc-file-streams-4">
+          <h3><a class="doc-anchor" href="#doc-file-streams-4">#</a> <code>fread</code></h3>
           <pre><code class="lang-php">fread(resource $stream, int $length): string|false</code></pre>
           <p>Copies up to `$length` bytes from the cursor and advances it. A read that gets fewer bytes than asked for sets end-of-file. A `$length` below 1 is a `ValueError`.</p>
           <pre><code class="lang-php">file_put_contents("/tmp/php_ref_s.txt", "abcdef");
 $f = fopen("/tmp/php_ref_s.txt", "r"); echo fread($f, 3); fclose($f);   // =&gt; abc</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-4">
-          <h3><a class="doc-anchor" href="#doc-file-streams-4">#</a> <code>fgetcsv</code></h3>
+        <article class="doc-entry" id="doc-file-streams-5">
+          <h3><a class="doc-anchor" href="#doc-file-streams-5">#</a> <code>fgetcsv</code></h3>
           <pre><code class="lang-php">fgetcsv(resource $stream, ?int $length = null, string $separator = ",", string $enclosure = "\"", string $escape = "\\"): array|false</code></pre>
           <p>Reads a line (at most `$length` bytes) and parses it as `str_getcsv` does, reading further lines while an enclosed field is still open. A blank line is `[null]`; nothing left is `false`. Omitting `$escape` is deprecated.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); fwrite($f, "a,\"b\nc\"\n"); rewind($f); echo json_encode(fgetcsv($f, null, ",", "\"", ""));   // =&gt; ["a","b\nc"]</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-5">
-          <h3><a class="doc-anchor" href="#doc-file-streams-5">#</a> <code>fputcsv</code></h3>
+        <article class="doc-entry" id="doc-file-streams-6">
+          <h3><a class="doc-anchor" href="#doc-file-streams-6">#</a> <code>fputcsv</code></h3>
           <pre><code class="lang-php">fputcsv(resource $stream, array $fields, string $separator = ",", string $enclosure = "\"", string $escape = "\\", string $eol = "\n"): int|false</code></pre>
           <p>Writes the fields as one CSV line ended by `$eol`, enclosing a field that holds the separator, the enclosure, the escape, a space, a tab or a line break, and doubling an enclosure inside it unless the escape precedes it. Returns the bytes written. Omitting `$escape` is deprecated.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); fputcsv($f, ["a b", 1], ",", "\"", ""); rewind($f); echo stream_get_contents($f);   // =&gt; "a b",1</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-6">
-          <h3><a class="doc-anchor" href="#doc-file-streams-6">#</a> <code>fgets</code></h3>
+        <article class="doc-entry" id="doc-file-streams-7">
+          <h3><a class="doc-anchor" href="#doc-file-streams-7">#</a> <code>fgets</code></h3>
           <pre><code class="lang-php">fgets(resource $stream, ?int $length = null): string|false</code></pre>
           <p>Reads from the cursor through the next `\n` inclusive. A `$length` caps the read at one byte fewer, and one below 1 is a `ValueError`. Nothing left returns `false`; running out before a newline sets end-of-file.</p>
           <pre><code class="lang-php">file_put_contents("/tmp/php_ref_s.txt", "a\nb");
 $f = fopen("/tmp/php_ref_s.txt", "r"); echo trim(fgets($f)); fclose($f);   // =&gt; a</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-7">
-          <h3><a class="doc-anchor" href="#doc-file-streams-7">#</a> <code>fgetc</code></h3>
+        <article class="doc-entry" id="doc-file-streams-8">
+          <h3><a class="doc-anchor" href="#doc-file-streams-8">#</a> <code>fgetc</code></h3>
           <pre><code class="lang-php">fgetc(resource $stream): string|false</code></pre>
           <p>One byte from the cursor, or `false` (and end-of-file) when none is left.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); fwrite($f, "xy"); rewind($f); echo fgetc($f);   // =&gt; x</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-8">
-          <h3><a class="doc-anchor" href="#doc-file-streams-8">#</a> <code>fwrite</code></h3>
+        <article class="doc-entry" id="doc-file-streams-9">
+          <h3><a class="doc-anchor" href="#doc-file-streams-9">#</a> <code>fwrite</code></h3>
           <pre><code class="lang-php">fwrite(resource $stream, string $data, ?int $length = null): int|false</code></pre>
           <p>Writes at the cursor, zero-filling a gap left by seeking past the end. A plain file is then rewritten whole on disk at once. `STDOUT` and `php://stdout` go straight to standard output past any output buffering, `php://output` goes through it like `echo`, and `STDERR`/`php://stderr` to standard error. `$length` truncates the data. A read-only stream returns `false`.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); echo fwrite($f, "abc");   // =&gt; 3</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-9">
-          <h3><a class="doc-anchor" href="#doc-file-streams-9">#</a> <code>fputs</code></h3>
+        <article class="doc-entry" id="doc-file-streams-10">
+          <h3><a class="doc-anchor" href="#doc-file-streams-10">#</a> <code>fputs</code></h3>
           <pre><code class="lang-php">fputs(resource $stream, string $data, ?int $length = null): int|false</code></pre>
           <p>The alias of `fwrite`, sharing its match arm.</p>
         </article>
-        <article class="doc-entry" id="doc-file-streams-10">
-          <h3><a class="doc-anchor" href="#doc-file-streams-10">#</a> <code>fclose</code></h3>
+        <article class="doc-entry" id="doc-file-streams-11">
+          <h3><a class="doc-anchor" href="#doc-file-streams-11">#</a> <code>fclose</code></h3>
           <pre><code class="lang-php">fclose(resource $stream): bool</code></pre>
           <p>Flushes a dirty file and closes the stream. The value stays a resource of type `Unknown`: `var_dump` shows `resource(N) of type (Unknown)` and `gettype` says `resource (closed)`.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "r"); fclose($f); var_dump($f);   // =&gt; resource(5) of type (Unknown)</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-11">
-          <h3><a class="doc-anchor" href="#doc-file-streams-11">#</a> <code>fflush</code></h3>
+        <article class="doc-entry" id="doc-file-streams-12">
+          <h3><a class="doc-anchor" href="#doc-file-streams-12">#</a> <code>fflush</code></h3>
           <pre><code class="lang-php">fflush(resource $stream): bool</code></pre>
           <p>Rewrites a dirty file's buffer to disk. Returns true for any open stream.</p>
         </article>
-        <article class="doc-entry" id="doc-file-streams-12">
-          <h3><a class="doc-anchor" href="#doc-file-streams-12">#</a> <code>feof</code></h3>
+        <article class="doc-entry" id="doc-file-streams-13">
+          <h3><a class="doc-anchor" href="#doc-file-streams-13">#</a> <code>feof</code></h3>
           <pre><code class="lang-php">feof(resource $stream): bool</code></pre>
           <p>True once a read has wanted more than the stream had — NOT merely when the cursor sits at the end, so reading exactly the remaining bytes leaves it false. A seek clears it.</p>
           <pre><code class="lang-php">file_put_contents("/tmp/php_ref_s.txt", "a");
 $f = fopen("/tmp/php_ref_s.txt", "r"); fread($f, 1); var_dump(feof($f)); fgetc($f); var_dump(feof($f)); fclose($f);   // =&gt; bool(false) bool(true)</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-13">
-          <h3><a class="doc-anchor" href="#doc-file-streams-13">#</a> <code>ftell</code></h3>
+        <article class="doc-entry" id="doc-file-streams-14">
+          <h3><a class="doc-anchor" href="#doc-file-streams-14">#</a> <code>ftell</code></h3>
           <pre><code class="lang-php">ftell(resource $stream): int|false</code></pre>
           <p>The current cursor position.</p>
           <pre><code class="lang-php">file_put_contents("/tmp/php_ref_s.txt", "abc");
 $f = fopen("/tmp/php_ref_s.txt", "r"); fread($f, 2); echo ftell($f); fclose($f);   // =&gt; 2</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-14">
-          <h3><a class="doc-anchor" href="#doc-file-streams-14">#</a> <code>fseek</code></h3>
+        <article class="doc-entry" id="doc-file-streams-15">
+          <h3><a class="doc-anchor" href="#doc-file-streams-15">#</a> <code>fseek</code></h3>
           <pre><code class="lang-php">fseek(resource $stream, int $offset, int $whence = SEEK_SET): int</code></pre>
           <p>Repositions the cursor from the start, the current position (`SEEK_CUR`) or the end (`SEEK_END`). A target before the start returns -1 and leaves the cursor alone; past the end is allowed, and a write there zero-fills the gap. Returns 0 on success.</p>
           <pre><code class="lang-php">file_put_contents("/tmp/php_ref_s.txt", "abcdef");
 $f = fopen("/tmp/php_ref_s.txt", "r"); fseek($f, 3); echo fread($f, 2); fclose($f);   // =&gt; de</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-15">
-          <h3><a class="doc-anchor" href="#doc-file-streams-15">#</a> <code>rewind</code></h3>
+        <article class="doc-entry" id="doc-file-streams-16">
+          <h3><a class="doc-anchor" href="#doc-file-streams-16">#</a> <code>rewind</code></h3>
           <pre><code class="lang-php">rewind(resource $stream): bool</code></pre>
           <p>Seeks the cursor to 0 and clears end-of-file.</p>
           <pre><code class="lang-php">file_put_contents("/tmp/php_ref_s.txt", "abc");
 $f = fopen("/tmp/php_ref_s.txt", "r"); fread($f, 2); rewind($f); echo fread($f, 1); fclose($f);   // =&gt; a</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-16">
-          <h3><a class="doc-anchor" href="#doc-file-streams-16">#</a> <code>ftruncate</code></h3>
+        <article class="doc-entry" id="doc-file-streams-17">
+          <h3><a class="doc-anchor" href="#doc-file-streams-17">#</a> <code>ftruncate</code></h3>
           <pre><code class="lang-php">ftruncate(resource $stream, int $size): bool</code></pre>
           <p>Cuts the stream to `$size` bytes or extends it with NULs, without moving the cursor. A read-only stream returns `false`; a negative size is a `ValueError`.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); fwrite($f, "hello"); ftruncate($f, 2); rewind($f); echo fread($f, 10);   // =&gt; he</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-17">
-          <h3><a class="doc-anchor" href="#doc-file-streams-17">#</a> <code>fstat</code></h3>
+        <article class="doc-entry" id="doc-file-streams-18">
+          <h3><a class="doc-anchor" href="#doc-file-streams-18">#</a> <code>fstat</code></h3>
           <pre><code class="lang-php">fstat(resource $stream): array|false</code></pre>
           <p>The 26-entry `stat` array. A plain file and a standard stream report the real `stat(2)` of what they are attached to; a memory or temp stream reports the reference's fabricated one — device `12`, mode `33206` (`33060` when read-only), its size, and `-1` for `rdev`/`blksize`/`blocks`. `php://output` returns `false`.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); fwrite($f, "abc"); echo fstat($f)["size"];   // =&gt; 3</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-18">
-          <h3><a class="doc-anchor" href="#doc-file-streams-18">#</a> <code>stream_get_contents</code></h3>
+        <article class="doc-entry" id="doc-file-streams-19">
+          <h3><a class="doc-anchor" href="#doc-file-streams-19">#</a> <code>stream_get_contents</code></h3>
           <pre><code class="lang-php">stream_get_contents(resource $stream, ?int $length = null, int $offset = -1): string|false</code></pre>
           <p>Everything from the cursor, or at most `$length` bytes, after first seeking to `$offset` when it is 0 or more.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); fwrite($f, "hello world"); echo stream_get_contents($f, 5, 6);   // =&gt; world</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-19">
-          <h3><a class="doc-anchor" href="#doc-file-streams-19">#</a> <code>fpassthru</code></h3>
+        <article class="doc-entry" id="doc-file-streams-20">
+          <h3><a class="doc-anchor" href="#doc-file-streams-20">#</a> <code>fpassthru</code></h3>
           <pre><code class="lang-php">fpassthru(resource $stream): int</code></pre>
           <p>Writes everything from the cursor to the output (through output buffering) and returns the byte count.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "w+"); fwrite($f, "hi"); rewind($f); fpassthru($f);   // =&gt; hi</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-20">
-          <h3><a class="doc-anchor" href="#doc-file-streams-20">#</a> <code>is_resource</code></h3>
+        <article class="doc-entry" id="doc-file-streams-21">
+          <h3><a class="doc-anchor" href="#doc-file-streams-21">#</a> <code>is_resource</code></h3>
           <pre><code class="lang-php">is_resource(mixed $value): bool</code></pre>
           <p>True only for an OPEN stream resource — a closed handle reports false, as in PHP.</p>
           <pre><code class="lang-php">$f = fopen("/tmp/php_ref_s.txt", "w"); fclose($f); var_dump(is_resource($f));   // =&gt; bool(false)</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-21">
-          <h3><a class="doc-anchor" href="#doc-file-streams-21">#</a> <code>get_resource_type</code></h3>
+        <article class="doc-entry" id="doc-file-streams-22">
+          <h3><a class="doc-anchor" href="#doc-file-streams-22">#</a> <code>get_resource_type</code></h3>
           <pre><code class="lang-php">get_resource_type(resource $resource): string</code></pre>
           <p>`stream` for an open stream and `Unknown` for a closed one — streams are the only resource kind this runtime has.</p>
           <pre><code class="lang-php">$f = fopen("php://memory", "r"); echo get_resource_type($f);   // =&gt; stream</code></pre>
         </article>
-        <article class="doc-entry" id="doc-file-streams-22">
-          <h3><a class="doc-anchor" href="#doc-file-streams-22">#</a> <code>get_resource_id</code></h3>
+        <article class="doc-entry" id="doc-file-streams-23">
+          <h3><a class="doc-anchor" href="#doc-file-streams-23">#</a> <code>get_resource_id</code></h3>
           <pre><code class="lang-php">get_resource_id(resource $resource): int</code></pre>
           <p>The resource number — the `N` of `resource(N)` and of `Resource id #N` — open or closed.</p>
           <pre><code class="lang-php">echo get_resource_id(STDERR);   // =&gt; 3</code></pre>
@@ -6150,7 +6227,7 @@ echo implode(",", $a), "|", implode(",", $b);   // =&gt; 1,2,3|a,b,c</code></pre
         <article class="doc-entry" id="doc-system-and-runtime-environment-33">
           <h3><a class="doc-anchor" href="#doc-system-and-runtime-environment-33">#</a> <code>ini_set</code></h3>
           <pre><code class="lang-php">ini_set(string $option, mixed $value): string|false</code></pre>
-          <p>Set an ini setting, returning its previous value as a string — or false, changing nothing, for a name the engine does not know (`ini_set` cannot invent settings) or one that is not runtime-changeable. That second group is PHP's `PHP_INI_PERDIR`/`PHP_INI_SYSTEM` set, which only a php.ini or `-d` may write while `ini_get` still reads it: `post_max_size`, `output_buffering`, `max_input_vars`, `expose_php`, `allow_url_fopen`, `arg_separator.input`, `disable_functions`, `hard_timeout`, `max_input_nesting_level`, `max_input_time`, `max_memory_limit`, `output_handler`, `register_argc_argv`, `zend.multibyte`, `zend.script_encoding`. Writing `error_reporting` also writes the mask, by ordinary string-to-int coercion and NOT the php.ini constant-expression scanner: `ini_set("error_reporting", "E_ALL &amp; ~E_NOTICE")` reads as 0 and mutes everything, exactly as in the reference. The symbolic spelling works only on the `php -d error_reporting=…` path. DIVERGENCE: per-setting VALUE validation is not modelled — the reference refuses a value a setting will not take, with a warning and false, but `date.timezone` needs a zone database this build does not carry and `memory_limit`'s refusal quotes the process's live memory usage, which is not a reproducible number. Such a write is accepted here.</p>
+          <p>Set an ini setting, returning its previous value as a string — or false, changing nothing, for a name the engine does not know (`ini_set` cannot invent settings) or one that is not runtime-changeable. That second group is PHP's `PHP_INI_PERDIR`/`PHP_INI_SYSTEM` set, which only a php.ini or `-d` may write while `ini_get` still reads it: `post_max_size`, `output_buffering`, `max_input_vars`, `expose_php`, `allow_url_fopen`, `arg_separator.input`, `disable_functions`, `hard_timeout`, `max_input_nesting_level`, `max_input_time`, `max_memory_limit`, `output_handler`, `register_argc_argv`, `zend.multibyte`, `zend.script_encoding`. Writing `error_reporting` also writes the mask, by ordinary string-to-int coercion and NOT the php.ini constant-expression scanner: `ini_set("error_reporting", "E_ALL &amp; ~E_NOTICE")` reads as 0 and mutes everything, exactly as in the reference. The symbolic spelling works only on the `php -d error_reporting=…` path. DIVERGENCE: per-setting VALUE validation is not modelled — the reference refuses a value a setting will not take, with a warning and false, except `date.timezone`, which must name a known zone; `memory_limit`'s refusal quotes the process's live memory usage, which is not a reproducible number. Such a write is accepted here.</p>
           <pre><code class="lang-php">var_dump(ini_set("error_reporting", "0"), ini_get("error_reporting"));   // =&gt; string(5) "30719" string(1) "0"</code></pre>
         </article>
         <article class="doc-entry" id="doc-system-and-runtime-environment-34">
@@ -6257,7 +6334,7 @@ echo implode(",", $a), "|", implode(",", $b);   // =&gt; 1,2,3|a,b,c</code></pre
           <h3><a class="doc-anchor" href="#doc-reflection-9">#</a> <code>get_class_methods</code></h3>
           <pre><code class="lang-php">get_class_methods(object|string $object_or_class): array</code></pre>
           <p>The methods the class has, in the reference's function-table order — its own, then its traits', then each ancestor's it does not override (an enum adds `cases`/`from`/`tryFrom`) — keeping the private and protected ones only where the calling scope may call them. Anything but an object or a declared class name is the reference's `TypeError`. DIVERGENCE: names come back LOWERCASED.</p>
-          <pre><code class="lang-php">class C { function Hello() {} } echo get_class_methods("C")[0];   // =&gt; hello</code></pre>
+          <pre><code class="lang-php">class C { function Hello() {} } echo get_class_methods("C")[0];   // =&gt; Hello</code></pre>
         </article>
         <article class="doc-entry" id="doc-reflection-10">
           <h3><a class="doc-anchor" href="#doc-reflection-10">#</a> <code>get_class_vars</code></h3>
@@ -6333,6 +6410,11 @@ var_dump(is_subclass_of(new B, "A"), is_subclass_of(new A, "A"));   // =&gt; boo
           <h3><a class="doc-anchor" href="#doc-reflection-21">#</a> <code>__phplang_reflect</code></h3>
           <pre><code class="lang-php">__phplang_reflect(string $op, mixed ...$args): mixed</code></pre>
           <p>Internal helper behind the prelude's `Reflection*` classes; a phplang extension with no PHP counterpart. Answers the engine's metadata — a class's flags, parent, interfaces and traits; its methods, properties and constants in the reference's order; a function's or method's parameters and their defaults — as arrays the prelude wraps in reflection objects.</p>
+        </article>
+        <article class="doc-entry" id="doc-reflection-22">
+          <h3><a class="doc-anchor" href="#doc-reflection-22">#</a> <code>__phplang_fiber</code></h3>
+          <pre><code class="lang-php">__phplang_fiber(string $op, ?Fiber $fiber, mixed $value): mixed</code></pre>
+          <p>Internal helper behind the prelude's `Fiber` class; a phplang extension with no PHP counterpart. `$op` names the operation: `init`, `start`, `resume`, `throw`, `suspend`, `return`, `current`, or one of the state queries `started`, `suspended`, `running` and `terminated`.</p>
         </article>
       </section>
 
@@ -6505,8 +6587,8 @@ echo $undefined;   // =&gt; caught: Undefined variable $undefined</code></pre>
         <article class="doc-entry" id="doc-runtime-and-diagnostics-31">
           <h3><a class="doc-anchor" href="#doc-runtime-and-diagnostics-31">#</a> <code>class_alias</code></h3>
           <pre><code class="lang-php">class_alias(string $class, string $alias, bool $autoload = true): bool</code></pre>
-          <p>DIVERGENCE: it reports whether `$class` exists and REGISTERS NOTHING — `$alias` is never read. A true return is therefore misleading: instantiating the alias afterwards still fails.</p>
-          <pre><code class="lang-php">class C {} var_dump(class_alias("C", "D"), class_exists("D"));   // =&gt; bool(true) bool(false)</code></pre>
+          <p>Registers `$alias` as a second name for `$class`, a class, interface, trait or enum, autoloading it first unless `$autoload` is false. Everything reached through the alias reports the class's own name. An unknown class or a name already taken warns and answers false.</p>
+          <pre><code class="lang-php">class C {} class_alias("C", "D"); echo get_class(new D);   // =&gt; C</code></pre>
         </article>
       </section>
 
