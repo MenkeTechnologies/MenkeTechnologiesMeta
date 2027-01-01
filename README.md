@@ -15,8 +15,8 @@
 [![Tier 5](https://img.shields.io/badge/tier_5-20_editor%20%2F%20tmux-purple.svg)](#tier-5--editor--multiplexer-plugins-20)
 [![Tier 6](https://img.shields.io/badge/tier_6-23_apps_+_web%20+%20APIs-orange.svg)](#tier-6--apps-extensions-web--web-apis-23)
 [![Tier 7](https://img.shields.io/badge/tier_7-9_znative_plugins-blue.svg)](#tier-7--znative-plugins-9)
-[![Rust](https://img.shields.io/badge/rust-5.6M_LOC-orange.svg)](#0x09-code-volume)
-[![Code](https://img.shields.io/badge/code-14.2M_lines-brightgreen.svg)](#0x09-code-volume)
+[![Rust](https://img.shields.io/badge/rust-6.1M_LOC-orange.svg)](#0x09-code-volume)
+[![Code](https://img.shields.io/badge/code-15.1M_lines-brightgreen.svg)](#0x09-code-volume)
 [![Website](https://img.shields.io/badge/website-menketechnologies.github.io-blue.svg)](https://menketechnologies.github.io/)
 [![App Store](https://img.shields.io/badge/app_store-storefront-red.svg)](https://menketechnologies.github.io/app-store/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -238,7 +238,7 @@ MenkeTechnologies distribution (single tap for every CLI tool) + per-service con
 
 | Project | What it is |
 |---|---|
-| [`zsh-more-completions`](https://github.com/MenkeTechnologies/zsh-more-completions) | 47,394-completion zsh corpus (8,360 `src/` + 34,547 `more_src/`–`more_src8/` + 3,398 `man_src/` + 1,067 `architecture_src/` + 22 `override_src/`; counts `_*` completion functions only — produced by `scripts/print-repo-stats.zsh`). [![Stars](https://img.shields.io/github/stars/MenkeTechnologies/zsh-more-completions?style=flat&label=%E2%AD%90&color=yellow)](https://github.com/MenkeTechnologies/zsh-more-completions/stargazers) The largest curated completion collection in existence. Lives outside Tier 1 because it's data + completion functions, not an executable. &middot; <sub>[docs](https://menketechnologies.github.io/zsh-more-completions/) · [report](https://menketechnologies.github.io/zsh-more-completions/report.html)</sub> |
+| [`zsh-more-completions`](https://github.com/MenkeTechnologies/zsh-more-completions) | 47,393-completion zsh corpus (8,360 `src/` + 34,546 `more_src/`–`more_src8/` + 3,398 `man_src/` + 1,067 `architecture_src/` + 22 `override_src/`; counts `_*` completion functions only — produced by `scripts/print-repo-stats.zsh`). [![Stars](https://img.shields.io/github/stars/MenkeTechnologies/zsh-more-completions?style=flat&label=%E2%AD%90&color=yellow)](https://github.com/MenkeTechnologies/zsh-more-completions/stargazers) The largest curated completion collection in existence. Lives outside Tier 1 because it's data + completion functions, not an executable. &middot; <sub>[docs](https://menketechnologies.github.io/zsh-more-completions/) · [report](https://menketechnologies.github.io/zsh-more-completions/report.html)</sub> |
 
 ### Tier 4 — Zsh ecosystem plugins (28)
 
@@ -775,30 +775,33 @@ Measured with `tokei` across the full recursive working tree, **de-duplicated by
 <!-- BEGIN gen-code-volume:languages -->
 | Language | Code | Files |
 |---|---:|---:|
-| Rust | 5,555,582 | 13,704 |
-| JSON | 2,385,124 | 1,085 |
-| TeX | 2,085,390 | 391 |
-| JavaScript | 754,605 | 4,753 |
-| HTML | 644,390 | 1,428 |
-| C Header | 389,328 | 1,916 |
-| C++ | 384,780 | 1,135 |
-| Python | 309,181 | 1,213 |
-| Zsh | 287,835 | 1,412 |
-| C | 263,782 | 446 |
+| Rust | 6,139,026 | 14,774 |
+| JSON | 2,387,994 | 1,106 |
+| TeX | 2,115,815 | 496 |
+| JavaScript | 805,542 | 5,081 |
+| HTML | 648,714 | 1,426 |
+| C Header | 393,587 | 1,948 |
+| C++ | 391,863 | 1,170 |
+| Python | 310,705 | 1,215 |
+| Zsh | 290,267 | 1,416 |
+| C | 270,793 | 454 |
 | Stryke (`.stk`) | 202,505 | 3,411 |
-| Shell | 148,068 | 4,033 |
-| Vim Script | 130,815 | 1,124 |
-| CSS | 119,142 | 461 |
-| Perl | 108,983 | 1,852 |
+| Shell | 148,849 | 4,047 |
+| Vim Script | 133,827 | 1,233 |
+| CSS | 119,490 | 461 |
+| Perl | 109,381 | 1,865 |
+| Emacs Lisp | 83,505 | 200 |
 | AWK | 83,301 | 2,252 |
 | C++ Header | 73,791 | 261 |
-| TOML | 44,022 | 918 |
+| Go | 46,551 | 353 |
+| TOML | 44,184 | 928 |
 | Scheme | 40,223 | 1,189 |
-| Kotlin | 31,747 | 315 |
+| Ruby | 32,888 | 205 |
+| Kotlin | 32,718 | 332 |
 | SQL | 29,408 | 123 |
 | Objective-C++ | 20,833 | 65 |
-| *Other (90 languages)* | 126,902 | 1,709 |
-| **Total** | **14,219,737** | **46,583** |
+| *Other (87 languages)* | 122,708 | 1,708 |
+| **Total** | **15,078,468** | **49,141** |
 <!-- END gen-code-volume:languages -->
 
 The JSON mass is dominated by `traderview` frontend i18n locales plus `zpwr-synth` factory-preset banks; the remainder is fixtures, completion data, and bytecode/cache snapshots. The Perl mass is `strykelang/parity/cases` — hand-written parity scripts that pin `strykelang` behavior 1:1 against Perl 5.
@@ -808,16 +811,16 @@ Largest single repos by source (same exclusions; `.stk` counted as above):
 <!-- BEGIN gen-code-volume:repos -->
 | Repo | Primary | Secondary |
 |---|---:|---:|
-| `traderview` | JSON 1,581,775 | Rust 782,230 |
-| `MenkeTechnologiesPublications` | TeX 2,076,743 | HTML 165,685 |
-| `zpwr-fx` | C++ 333,839 | C Header 306,882 |
-| `zshrs` | Rust 673,413 | Zsh 59,139 |
-| `zvcs` | Rust 781,349 | Shell 12,678 |
-| `strykelang` | Rust 423,117 | Stryke 162,640 |
-| `zmax` | Rust 395,739 | JSON 183,623 |
-| `docs` | HTML 407,964 | JavaScript 7,129 |
-| `Audio-Haxor` | Rust 141,215 | JSON 121,709 |
-| `pythonrs` | Python 244,732 | Rust 94,539 |
+| `traderview` | JSON 1,582,107 | Rust 786,095 |
+| `MenkeTechnologiesPublications` | TeX 2,105,703 | HTML 166,718 |
+| `zvcs` | Rust 881,978 | Shell 12,678 |
+| `zshrs` | Rust 709,648 | Zsh 61,457 |
+| `zpwr-fx` | C++ 334,425 | C Header 306,883 |
+| `strykelang` | Rust 425,038 | Stryke 162,667 |
+| `zmax` | Rust 395,704 | JSON 183,623 |
+| `docs` | HTML 411,872 | JavaScript 7,129 |
+| `pythonrs` | Python 245,709 | Rust 114,283 |
+| `Audio-Haxor` | Rust 142,136 | JSON 121,709 |
 <!-- END gen-code-volume:repos -->
 
 Numbers refresh as repos add commits — regenerate with `bin/gen-code-volume --in-place`.
@@ -829,11 +832,11 @@ Every line above is hand-authored. The standard software-engineering productivit
 <!-- BEGIN gen-code-volume:careers -->
 | Net LOC/day baseline | Career total | This tree ÷ baseline |
 |---:|---:|---:|
-| 100/day (optimistic ceiling) | ~920,000 | **~15×** |
-| 50/day (mid estimate) | ~460,000 | **~31×** |
-| 20/day (conservative) | ~184,000 | **~77×** |
+| 100/day (optimistic ceiling) | ~920,000 | **~16×** |
+| 50/day (mid estimate) | ~460,000 | **~33×** |
+| 20/day (conservative) | ~184,000 | **~82×** |
 
-The defensible floor is **≥15 engineer-careers of authored code, produced in one** — it uses the *highest* productivity baseline, so the multiple only grows under any more realistic assumption.
+The defensible floor is **≥16 engineer-careers of authored code, produced in one** — it uses the *highest* productivity baseline, so the multiple only grows under any more realistic assumption.
 <!-- END gen-code-volume:careers -->
 
 The baseline is an industry estimate, not a measured value; the Total is measured (`tokei` + the `.stk` pass). This is line-volume, not a claim about impact or difficulty.

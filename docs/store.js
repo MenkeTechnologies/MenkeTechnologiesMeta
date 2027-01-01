@@ -4109,9 +4109,9 @@
       ]
     },
     "zsh-more-completions": {
-      "overview": "The largest curated zsh completion corpus in existence — 47,394 files wiring that many command interfaces into compsys, auto-generated from --help, man pages, and web research, then cleaned and verified. Roughly 247× the size of zsh-completions, the next-largest third-party #compdef set, and ~48× zsh's own bundled completions.",
+      "overview": "The largest curated zsh completion corpus in existence — 47,393 files wiring that many command interfaces into compsys, auto-generated from --help, man pages, and web research, then cleaned and verified. Roughly 247× the size of zsh-completions, the next-largest third-party #compdef set, and ~48× zsh's own bundled completions.",
       "features": [
-        "The largest curated zsh completion corpus: 47,394 files",
+        "The largest curated zsh completion corpus: 47,393 files",
         "The hand-written src/ directory alone (~8,360 files) is ~8.4× the entire zsh project's bundled corpus (997 files built by the zsh dev team over three decades)",
         "Bounded by tools worth knowing about, not tools installed — usable as inline documentation regardless of what is on the box",
         "Harvested from Nix, Homebrew, APT, Fedora, Kali, Alpine, FreeBSD",
