@@ -302,7 +302,7 @@
       glyph: 'S',
       category: 'Audio Plugins',
       badge: 'WORLD FIRST',
-      tagline: 'Part of the first fully-modular patch-graph audio plugin quartet (with zpwr-daw) to pair free patch-graph wiring with a no-cable knob panel, one-click EZ auto-wiring, and stereo-mirror + offset-preserving stereo link. A fully modular patch-graph synthesizer built on JUCE — each voice is a free patch graph of 309 voice modules (VA/wavetable/FM/additive/supersaw/Karplus oscillators, filters, ADSR/LFO/S&H, VCA) merged with the shared 3,366-block audio pack, unlimited layers, plus a master + unlimited-aux FX-bus rack. 3,675 blocks in all. Shipping as VST3, AU, CLAP, and Standalone.',
+      tagline: 'Part of the first fully-modular patch-graph audio plugin quartet (with zpwr-daw) to pair free patch-graph wiring with a no-cable knob panel, one-click EZ auto-wiring, and stereo-mirror + offset-preserving stereo link. A fully modular patch-graph synthesizer built on JUCE — each voice is a free patch graph of 309 voice modules (VA/wavetable/FM/additive/supersaw/Karplus oscillators, filters, ADSR/LFO/S&H, VCA) merged with the shared 3,443-block audio pack, unlimited layers, plus a master + unlimited-aux FX-bus rack. 3,752 blocks in all. Shipping as VST3, AU, CLAP, and Standalone.',
       pills: ['JUCE', 'VST3/AU/CLAP/Standalone', 'Fully modular', 'macOS/Linux/Win'],
       price: 149,
       tiers: [
@@ -311,7 +311,7 @@
       ],
       docs: [
         { label: 'Manual (PDF)', desc: 'The zpwr-synth manual — per-module node & parameter reference for the modular voice engine, generated from the live registry.', url: 'docs/zpwr-synth-reference.pdf' },
-        { label: 'Block Catalog (PDF)', desc: 'Every DSP block zpwr-synth ships — 3,675 blocks across 18 categories: its 309 voice modules plus the shared 3,366-block audio pack, 194 of them component-level analog-circuit models.', url: 'docs/zpwr-synth-block-catalog.pdf' },
+        { label: 'Block Catalog (PDF)', desc: 'Every DSP block zpwr-synth ships — 3,752 blocks across 18 categories: its 309 voice modules plus the shared 3,443-block audio pack, 194 of them component-level analog-circuit models.', url: 'docs/zpwr-synth-block-catalog.pdf' },
         { label: 'Full Catalog (PDF)', desc: 'The complete shared patch-graph reference — every block across all four plugins (zpwr-synth, zpwr-fx, zpwr-midi-fx, zpwr-daw), with an alphabetical index.', url: 'docs/zpwr-patch-core-block-catalog.pdf' },
       ],
     },
@@ -321,8 +321,8 @@
       glyph: 'F',
       category: 'Audio Plugins',
       badge: 'WORLD FIRST',
-      tagline: 'Part of the first fully-modular patch-graph audio plugin quartet (with zpwr-daw) to pair free patch-graph wiring with a no-cable knob panel, one-click EZ auto-wiring, and stereo-mirror + offset-preserving stereo link. A fully modular patch-graph effects plugin built on JUCE — wire 3,366 DSP modules (including 189 component-level analog-circuit models) into your own algorithms, with a per-param mod matrix and EZ-wire auto-routing. Shipping as VST3, AU, CLAP, and Standalone.',
-      pills: ['JUCE', 'VST3/AU/CLAP/Standalone', '3,366 modules', '189 analog models'],
+      tagline: 'Part of the first fully-modular patch-graph audio plugin quartet (with zpwr-daw) to pair free patch-graph wiring with a no-cable knob panel, one-click EZ auto-wiring, and stereo-mirror + offset-preserving stereo link. A fully modular patch-graph effects plugin built on JUCE — wire 3,443 DSP modules (including 189 component-level analog-circuit models) into your own algorithms, with a per-param mod matrix and EZ-wire auto-routing. Shipping as VST3, AU, CLAP, and Standalone.',
+      pills: ['JUCE', 'VST3/AU/CLAP/Standalone', '3,443 modules', '189 analog models'],
       price: 79,
       tiers: [
         { name: 'Personal', desc: 'Single user, all formats', price: 79 },
@@ -330,7 +330,7 @@
       ],
       docs: [
         { label: 'Manual (PDF)', desc: 'The zpwr-fx manual — shared-engine architecture overview + per-module node & parameter reference, generated from the live registry.', url: 'docs/zpwr-fx-reference.pdf' },
-        { label: 'Block Catalog (PDF)', desc: 'Every DSP block zpwr-fx ships — the full 3,366-block audio patch-graph pack incl. 189 analog-circuit models.', url: 'docs/zpwr-fx-block-catalog.pdf' },
+        { label: 'Block Catalog (PDF)', desc: 'Every DSP block zpwr-fx ships — the full 3,443-block audio patch-graph pack incl. 189 analog-circuit models.', url: 'docs/zpwr-fx-block-catalog.pdf' },
         { label: 'Full Catalog (PDF)', desc: 'The complete shared patch-graph reference — every block across all four plugins (zpwr-synth, zpwr-fx, zpwr-midi-fx, zpwr-daw), with an alphabetical index.', url: 'docs/zpwr-patch-core-block-catalog.pdf' },
       ],
     },
@@ -1148,14 +1148,14 @@
     },
     {
       id: 'zpwr-synth-block-catalog', name: 'zpwr-synth Block Catalog', glyph: 'yC', category: 'Publications', badge: 'CATALOG',
-      tagline: 'Every DSP block zpwr-synth ships — 3,675 blocks across 18 categories: its 309 voice modules plus the shared 3,366-block audio pack, 194 of them component-level analog-circuit models. Free, DRM-free PDF.',
+      tagline: 'Every DSP block zpwr-synth ships — 3,752 blocks across 18 categories: its 309 voice modules plus the shared 3,443-block audio pack, 194 of them component-level analog-circuit models. Free, DRM-free PDF.',
       pills: ['Catalog', 'zpwr-synth', 'Free · DRM-free PDF'], price: 0,
       tiers: [{ name: 'PDF', desc: 'Free DRM-free PDF download', price: 0 }],
       download: 'docs/zpwr-synth-block-catalog.pdf',
     },
     {
       id: 'zpwr-fx-block-catalog', name: 'zpwr-fx Block Catalog', glyph: 'xC', category: 'Publications', badge: 'CATALOG',
-      tagline: 'Every DSP block zpwr-fx ships — the full 3,366-block audio patch-graph pack across 18 categories, including 189 component-level analog-circuit models. Free, DRM-free PDF.',
+      tagline: 'Every DSP block zpwr-fx ships — the full 3,443-block audio patch-graph pack across 18 categories, including 189 component-level analog-circuit models. Free, DRM-free PDF.',
       pills: ['Catalog', 'zpwr-fx', 'Free · DRM-free PDF'], price: 0,
       tiers: [{ name: 'PDF', desc: 'Free DRM-free PDF download', price: 0 }],
       download: 'docs/zpwr-fx-block-catalog.pdf',
@@ -4349,8 +4349,8 @@
       "features": ["Shared-engine architecture overview", "Per-module node and parameter reference, generated from the live registry", "The note-stream blocks every track wires", "The stereo-graph track model", "Free, DRM-free PDF"]
     },
     "zpwr-fx-block-catalog": {
-      "overview": "Every DSP block zpwr-fx ships — the full 3,366-block audio patch-graph pack across 18 categories, including 189 component-level analog-circuit models, each with its parameters.",
-      "features": ["All 3,366 audio DSP blocks in the zpwr-fx pack, across 18 categories", "189 component-level analog-circuit models", "Per-block parameter reference", "Built on the shared zpwr-patch-core graph and zdsp-core substrate", "Free, DRM-free PDF"]
+      "overview": "Every DSP block zpwr-fx ships — the full 3,443-block audio patch-graph pack across 18 categories, including 189 component-level analog-circuit models, each with its parameters.",
+      "features": ["All 3,443 audio DSP blocks in the zpwr-fx pack, across 18 categories", "189 component-level analog-circuit models", "Per-block parameter reference", "Built on the shared zpwr-patch-core graph and zdsp-core substrate", "Free, DRM-free PDF"]
     },
     "zpwr-fx-reference": {
       "overview": "The zpwr-fx manual — a shared-engine architecture overview plus a per-module node and parameter reference, generated from the live registry.",
@@ -4369,8 +4369,8 @@
       "features": ["Every block across all four plugins in one volume", "An alphabetical cross-plugin index", "The shared zpwr-patch-core graph model", "Per-block parameters and categories", "Free, DRM-free PDF"]
     },
     "zpwr-synth-block-catalog": {
-      "overview": "Every DSP block zpwr-synth ships — 3,675 blocks across 18 categories: 309 voice modules plus the shared 3,366-block audio pack that also runs on the master and aux FX bus, 194 of them component-level analog-circuit models.",
-      "features": ["309 voice modules", "The shared 3,366-block audio pack, merged into the voice graph and on the master/aux FX bus", "194 component-level analog-circuit models", "Per-block parameter reference", "Runs across the polyphonic voice pool (PolyEngine)", "Free, DRM-free PDF"]
+      "overview": "Every DSP block zpwr-synth ships — 3,752 blocks across 18 categories: 309 voice modules plus the shared 3,443-block audio pack that also runs on the master and aux FX bus, 194 of them component-level analog-circuit models.",
+      "features": ["309 voice modules", "The shared 3,443-block audio pack, merged into the voice graph and on the master/aux FX bus", "194 component-level analog-circuit models", "Per-block parameter reference", "Runs across the polyphonic voice pool (PolyEngine)", "Free, DRM-free PDF"]
     },
     "zpwr-synth-reference": {
       "overview": "The zpwr-synth manual — a per-module node and parameter reference for the modular voice engine, generated from the live registry.",

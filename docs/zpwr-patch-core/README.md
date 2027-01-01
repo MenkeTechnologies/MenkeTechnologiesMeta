@@ -140,14 +140,14 @@ rendered docs. Use a plain `-`. A linter enforces this (see Build / Test).
 
 ## [0x03] SHARED WEBEDITOR & EXPANDABLE SOFT KNOBS
 
-`zpc::WebEditor<Engine>` is the WebView backend every host shares (catalog/patch JSON, BinaryData serving, preset I/O, and the native-function surface). Soft knobs are an **expandable pool**: hosts create a fixed ceiling of automatable params up front (`EditorConfig::maxSoftKeys`) and expose the runtime *active* count through `getSoftKeyCount` / `setSoftKeyCount` callbacks; the UI's `+`/`−` controls call the `setSoftKeyCount` native function, which returns a fresh catalog so the source list and knob row rebuild. The first soft knob's source id is `EditorConfig::srcSK0`, and host MIDI/perf sources sit after the whole pool so growing the count never shifts their ids.
+`zpc::WebEditor<Engine>` is the WebView backend every host shares (catalog/patch JSON, BinaryData serving, preset I/O, and the native-function surface: 157 native functions). Soft knobs are an **expandable pool**: hosts create a fixed ceiling of automatable params up front (`EditorConfig::maxSoftKeys`) and expose the runtime *active* count through `getSoftKeyCount` / `setSoftKeyCount` callbacks; the UI's `+`/`−` controls call the `setSoftKeyCount` native function, which returns a fresh catalog so the source list and knob row rebuild. The first soft knob's source id is `EditorConfig::srcSK0`, and host MIDI/perf sources sit after the whole pool so growing the count never shifts their ids.
 
 **Native functions the web UI deliberately does not call.** A registered name is an ABI an
 out-of-tree host may already depend on, so nothing here is removed once shipped — but a name with no
 caller is indistinguishable from a wiring bug unless the reason is written down. Every such name
 carries an inline `no frontend caller (<name>):` note at its `withNativeFunction` registration in
 `WebEditor.h`, saying whether it is superseded and by what, and naming the consumer where one
-exists. Today the set is:
+exists. Today the set is 9 names:
 
 | Name | Why no caller | Consumer |
 | --- | --- | --- |
@@ -355,7 +355,7 @@ python3 scripts/lint_ascii_strings.py # or run it directly over the source tree
 | `include/zpc/ScriptEngine.h`| RT-safe expression VM (the `Expr` module) |
 | `include/zpc/WebEditor.h`   | Shared WebView editor backend (catalog/patch/preset/browser native functions) |
 | `include/zpc/HostSupport.h` | Soft-knob pool, host state (active count + EZ), BinaryData finder, `MidiInbox` |
-| `include/zpc/LayeredEngine.h`| Unlimited layers (each a full engine copy) + per-layer parallel/series bus routing + JSON |
+| `include/zpc/LayeredEngine.h`| Unlimited layers (each a full engine copy) + per-layer parallel/series bus routing + JSON; `reorderLayers` moves, inserts and drops layers with their engines running |
 | `include/zpc/ReferenceDoc.h`| Offline reference-page renderer (registry → `docs/reference.html`/PDF) |
 | `include/zpc/PresetStore.h` | File-based user-preset CRUD (list/save/load/remove/rename/clone) |
 | `include/zpc/GlobalMods.h`  | Shared global-modulator bus (LFOs/envelopes/random + all MIDI/MPE sources) |
@@ -389,6 +389,7 @@ python3 scripts/lint_ascii_strings.py # or run it directly over the source tree
 | `include/zpc/PolyEngine.h`  | Whole-synth engine: one patch instantiated across a polyphonic voice pool (`src/PolyEngine.cpp`) |
 | `include/zpc/SynthConfig.h` | zpwr-synth host configuration (soft-knob pool ceiling and defaults) |
 | `include/zpc/StereoGraph.h` | Stereo patch graph: one cable carries L/R (`StereoPluginBlock.h` is its plugin host block) |
+| `include/zpc/LiveEffects.h` | Native stereo effects modelled on Live's Echo and Phaser-Flanger, for a host's stereo registry (`registerLiveEffects`); controls beyond a block's twelve params are its node config, listed in the header |
 | `include/zpc/PluginBlock.h`, `PluginHost.h` | VST3/AU hosting as a graph block and as a master-bus insert; an insert can enable a plugin's sidechain input bus and feed it a key (`PluginInsert::setSidechain`); `ParamGestureWatch` reports a hosted plugin's hand-made parameter moves (inside a change gesture) for automation recording |
 | `include/zpc/Recorder.h`    | Real-time-safe output recorder (lock-free ring to a float WAV writer) |
 | `include/zpc/midi/`         | Note-stream pack: `MidiModules.h`, `NoteGraphHost.h` (the layered note-graph driver; its gated form lets only some layers hear MIDI In, for per-track input monitoring), arpeggiator, chord/scale engines, Euclidean, cellular-automaton generators (`src/midi/`) |

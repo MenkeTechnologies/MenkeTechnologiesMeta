@@ -2,12 +2,12 @@
 
 # Catalog at a glance
 
-\textbf{4315 blocks} across \textbf{25 categories} and the consuming plugins, including 194 component-level analog-circuit models and 441 control / modulation (CV-badge) sources.
+\textbf{4321 blocks} across \textbf{25 categories} and the consuming plugins, including 194 component-level analog-circuit models and 441 control / modulation (CV-badge) sources.
 
 \medskip\noindent\begin{tabular}{@{}ll@{}}
-\textcolor{accentPink}{\textbf{In plugin}} & \textcolor{neonCyan}{zpwr-fx 3443}\quad\textcolor{neonMagenta}{zpwr-synth 3752}\quad\textcolor{neonYellow}{zpwr-midi-fx 563} \\[3pt]
-\textcolor{accentPink}{\textbf{Registry}} & Audio 3443\quad Synth 309\quad MIDI 563 \\[3pt]
-\textcolor{accentPink}{\textbf{Output jack}} & \textcolor{neonCyan}{Audio 3559}\quad\textcolor{neonYellow}{MIDI 563}\quad\textcolor{neonGreen}{CV 193} \\
+\textcolor{accentPink}{\textbf{In plugin}} & \textcolor{neonCyan}{zpwr-fx 3447}\quad\textcolor{neonMagenta}{zpwr-synth 3756}\quad\textcolor{neonYellow}{zpwr-midi-fx 565} \\[3pt]
+\textcolor{accentPink}{\textbf{Registry}} & Audio 3447\quad Synth 309\quad MIDI 565 \\[3pt]
+\textcolor{accentPink}{\textbf{Output jack}} & \textcolor{neonCyan}{Audio 3563}\quad\textcolor{neonYellow}{MIDI 565}\quad\textcolor{neonGreen}{CV 193} \\
 \end{tabular}
 
 \medskip\noindent\textbf{By category} (block count, largest first):
@@ -16,7 +16,7 @@
 \textcolor{bodyText}{Oscillator}\dotfill\textcolor{neonCyan}{2112}\\
 \textcolor{bodyText}{Modulation}\dotfill\textcolor{neonCyan}{461}\\
 \textcolor{bodyText}{Sequencing}\dotfill\textcolor{neonCyan}{249}\\
-\textcolor{bodyText}{Dynamics}\dotfill\textcolor{neonCyan}{225}\\
+\textcolor{bodyText}{Dynamics}\dotfill\textcolor{neonCyan}{228}\\
 \textcolor{bodyText}{Probability}\dotfill\textcolor{neonCyan}{180}\\
 \textcolor{bodyText}{Distortion}\dotfill\textcolor{neonCyan}{174}\\
 \textcolor{bodyText}{Filter}\dotfill\textcolor{neonCyan}{168}\\
@@ -25,9 +25,9 @@
 \textcolor{bodyText}{Reverb}\dotfill\textcolor{neonCyan}{119}\\
 \textcolor{bodyText}{Effect}\dotfill\textcolor{neonCyan}{57}\\
 \textcolor{bodyText}{Delay}\dotfill\textcolor{neonCyan}{53}\\
-\textcolor{bodyText}{Harmony}\dotfill\textcolor{neonCyan}{51}\\
+\textcolor{bodyText}{Harmony}\dotfill\textcolor{neonCyan}{53}\\
+\textcolor{bodyText}{Pitch}\dotfill\textcolor{neonCyan}{30}\\
 \textcolor{bodyText}{Routing}\dotfill\textcolor{neonCyan}{30}\\
-\textcolor{bodyText}{Pitch}\dotfill\textcolor{neonCyan}{29}\\
 \textcolor{bodyText}{Amp}\dotfill\textcolor{neonCyan}{24}\\
 \textcolor{bodyText}{Physical}\dotfill\textcolor{neonCyan}{20}\\
 \textcolor{bodyText}{Stereo}\dotfill\textcolor{neonCyan}{18}\\
@@ -110,7 +110,7 @@ An icon glyph precedes each block name; then its badges, then `in:` its input ja
 \legicon{cabinet} & \textcolor{bodyText}{Speaker cabinet} & \legicon{circuit} & \textcolor{bodyText}{Analog circuit} & \legicon{block} & \textcolor{bodyText}{Other} \\[5pt]
 \end{tabular}
 
-# Audio (zpwr-fx / shared pack) (3443 blocks)
+# Audio (zpwr-fx / shared pack) (3447 blocks)
 
 ## Amp (24)
 
@@ -2556,7 +2556,7 @@ Zero-cross sample-hold: latches the input value at each rising zero crossing and
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
-## Dynamics (63)
+## Dynamics (66)
 
 \phantomsection\label{blk:AmpHold}\blockicon{dynamics}\textcolor{neonCyan}{\textbf{AmpHold}}\thinspace\textcolor{accentPink}{\footnotesize[DYN]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonCyan}{out: Audio}
 
@@ -2723,6 +2723,24 @@ Inflate: a psychoacoustic loudness exciter - a gentle cubic curve that lifts the
 \phantomsection\label{blk:Limiter}\blockicon{dynamics}\textcolor{neonCyan}{\textbf{Limiter}}\thinspace\textcolor{accentPink}{\footnotesize[DYN]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonCyan}{out: Audio}
 
 Brick-wall peak limiter: instantly clamps gain so peaks never exceed Threshold, then releases smoothly back to unity over Release, with Output trimming the post-limit level. Set Threshold as the ceiling and drive the input for transparent loudness. See Maximizer for loudness-optimized limiting.
+
+\smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
+
+\phantomsection\label{blk:LiveClipper}\blockicon{dynamics}\textcolor{neonCyan}{\textbf{LiveClipper}}\thinspace\textcolor{accentPink}{\footnotesize[DYN]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonCyan}{out: Audio}
+
+Live 13's Clipper: Drive into a hard or soft (tanh) clipping curve at Ceiling, Lift raising the quieter part of the signal below it, then Output; Delta plays only what the clipping removed or added.
+
+\smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
+
+\phantomsection\label{blk:LiveGate}\blockicon{dynamics}\textcolor{neonCyan}{\textbf{LiveGate}}\thinspace\textcolor{accentPink}{\footnotesize[DYN]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio, Sidechain}\quad\textcolor{neonCyan}{out: Audio}
+
+Live's Gate: passes the audio while its trigger is above Threshold, closing Return dB below it after Hold, opening over Attack and closing over Release down to Floor (-75 dB: mute); Flip passes only what is below. Lookahead delays the audio 0 / 1 / 10 ms. With Sidechain the trigger mixes in 2 (at its Gain) into the audio by Dry/Wet; the node config 'on;mode;freq;q;gain' filters the trigger (Low Shelf, Bell, High Shelf, Low Pass, Band Pass, High Pass); Listen plays the trigger.
+
+\smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
+
+\phantomsection\label{blk:LiveTransientShaper}\blockicon{dynamics}\textcolor{neonCyan}{\textbf{LiveTransientShaper}}\thinspace\textcolor{accentPink}{\footnotesize[DYN]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio, Sidechain}\quad\textcolor{neonCyan}{out: Audio}
+
+Live 13's Transient Shaper: Attack raises or lowers the transients, Sustain the rest of the sound (-100..100 %); Emphasis makes it react only to a Low, Mid or High band; with Sidechain in 2 drives it; Clip keeps the output under 0 dBFS; Dry/Wet blends.
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
@@ -17714,7 +17732,7 @@ Violin (physical model): a self-oscillating bowed string - an STK two-delay wave
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
-## Pitch (28)
+## Pitch (29)
 
 \phantomsection\label{blk:Doppler}\blockicon{pitch}\textcolor{neonCyan}{\textbf{Doppler}}\thinspace\textcolor{accentPink}{\footnotesize[PIT]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio, Trigger}\quad\textcolor{neonCyan}{out: Audio}
 
@@ -17767,6 +17785,12 @@ Diatonic harmonizer: granular-pitch-shifts the input by a fixed musical interval
 \phantomsection\label{blk:InstFreq}\blockicon{pitch}\textcolor{neonCyan}{\textbf{InstFreq}}\thinspace\textcolor{accentPink}{\footnotesize[PIT]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonCyan}{out: Audio}
 
 Instantaneous frequency: differentiates the unwrapped phase of the analytic signal (input plus its quadrature) to estimate the signal's frequency continuously - a fast pitch/movement CV that responds within a cycle.
+
+\smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
+
+\phantomsection\label{blk:LiveAutoShift}\blockicon{pitch}\textcolor{neonCyan}{\textbf{LiveAutoShift}}\thinspace\textcolor{accentPink}{\footnotesize[PIT]}\thinspace\textcolor{neonCyan}{\footnotesize[FX]}\thinspace\textcolor{neonMagenta}{\footnotesize[SYNTH]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonCyan}{out: Audio}
+
+Live's Auto Shift Quantizer: pulls the detected pitch to the nearest note of Root / Scale Mask (bit k = k semitones above Root) by Correction Strength, smoothed over Smoothing Time when Smooth is on, then transposes by Pitch Shift scale degrees. Use Scale follows the clip scale the host sets. Best on clean monophonic sources.
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
@@ -22676,7 +22700,7 @@ Voltage-controlled amplifier: multiplies the signal by the control input.
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
-# MIDI (zpwr-midi-fx) (563 blocks)
+# MIDI (zpwr-midi-fx) (565 blocks)
 
 ## Control (5)
 
@@ -23704,7 +23728,7 @@ Bends up into each struck note from Depth below, resolving to pitch over Time - 
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
-## Harmony (51)
+## Harmony (53)
 
 \phantomsection\label{blk:AutoInvert}\blockicon{harmony}\textcolor{neonCyan}{\textbf{AutoInvert}}\thinspace\textcolor{accentPink}{\footnotesize[HRM]}\thinspace\textcolor{neonYellow}{\footnotesize[MIDI]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonYellow}{out: MIDI}
 
@@ -23847,6 +23871,18 @@ Mirrors pitch around a pivot note.
 \phantomsection\label{blk:LeapGate}\blockicon{harmony}\textcolor{neonCyan}{\textbf{LeapGate}}\thinspace\textcolor{accentPink}{\footnotesize[HRM]}\thinspace\textcolor{neonYellow}{\footnotesize[MIDI]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonYellow}{out: MIDI}
 
 Leap gate: passes only stepwise motion (intervals below the threshold) or only leaps (intervals at or above it) relative to the previous kept note, splitting a melody into its smooth and its jagged motion.
+
+\smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
+
+\phantomsection\label{blk:LiveChord}\blockicon{harmony}\textcolor{neonCyan}{\textbf{LiveChord}}\thinspace\textcolor{accentPink}{\footnotesize[HRM]}\thinspace\textcolor{neonYellow}{\footnotesize[MIDI]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonYellow}{out: MIDI}
+
+Live's Chord: adds up to six notes Shift 1..6 from each played note (semitones, or scale degrees of Root / Scale Mask with Use Scale), each at its Velocity (1-200 %) and Chance from the node config v1..v6;c1..c6; a repeated shift is off unless config entry 13 (Play Duplicate Notes When Strumming) is 1 while strumming; entry 14 (Send Per Note Events to Generated Notes) carries a member channel's MPE pressure, slide and bend to the generated notes, each on a member channel of its own. Strum spaces the notes up to 400 ms apart (negative: top first), Tension bends the spacing and Crescendo ramps their velocities.
+
+\smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
+
+\phantomsection\label{blk:LivePitch}\blockicon{harmony}\textcolor{neonCyan}{\textbf{LivePitch}}\thinspace\textcolor{accentPink}{\footnotesize[HRM]}\thinspace\textcolor{neonYellow}{\footnotesize[MIDI]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonYellow}{out: MIDI}
+
+Live's Pitch: transposes by Pitch semitones, or by scale degrees of Root / Scale Mask (the playing clip's scale, bit k = k semitones above Root) with Use Scale on. Keys outside Lowest .. Lowest + Range are judged before the shift by Mode: Block drops them, Fold moves them by octaves into the range, Limit clamps them to its ends. Step Width is how far the host's Step Up / Step Down move Pitch.
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
@@ -25708,7 +25744,7 @@ Duration from pitch: maps each note's pitch to its length so high notes play sho
 
 \phantomsection\label{blk:Echo}\blockicon{sequence}\textcolor{neonCyan}{\textbf{Echo}}\thinspace\textcolor{accentPink}{\footnotesize[SEQ]}\thinspace\textcolor{neonCyan}{\footnotesize[CV]}\thinspace\textcolor{neonYellow}{\footnotesize[MIDI]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonYellow}{out: MIDI}
 
-MIDI delay: repeats notes at a synced time with velocity feedback decay.
+MIDI delay (Live's Note Echo): repeats each note with velocity decaying by Feedback, Time ms apart or, with Sync, Delay 16ths at the tempo, Swing stretching the gap; Pitch transposes each repeat further; Input Mute plays only the repeats; MPE echoes each note's pressure, slide and pitch bend, decaying by Press / Slide / Note PB.
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
@@ -25936,7 +25972,7 @@ Skip note: drops every Nth note-on and lets the rest through, the inverse of a c
 
 \phantomsection\label{blk:Spiral}\blockicon{sequence}\textcolor{neonCyan}{\textbf{Spiral}}\thinspace\textcolor{accentPink}{\footnotesize[SEQ]}\thinspace\textcolor{neonCyan}{\footnotesize[CV]}\thinspace\textcolor{neonYellow}{\footnotesize[MIDI]}\quad\textcolor{textDim}{in: Audio}\quad\textcolor{neonYellow}{out: MIDI}
 
-Transposing MIDI delay: each repeat is delayed by Time and shifted by Interval semitones with velocity decaying by Feedback, so one note spins off a climbing or falling staircase of echoes - unlike Echo, which repeats the same pitch.
+Transposing MIDI delay: each repeat is delayed by Time and shifted by Interval semitones with velocity decaying by Feedback, so one note spins off a climbing or falling staircase of echoes.
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
@@ -26078,7 +26114,7 @@ Sustain-pedal simulation: while Hold is engaged, note-offs are captured so the n
 
 \smallskip\noindent\textcolor{neonCyan}{\rule{0.32\linewidth}{0.6pt}}
 
-# Index (4315 blocks, alphabetical)
+# Index (4321 blocks, alphabetical)
 
 \begin{multicols}{3}
 \small\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{1pt}
@@ -28120,6 +28156,12 @@ Sustain-pedal simulation: while Hold is engaged, note-offs are captured so the n
 \hyperlink{blk:LiuChaos}{\textcolor{neonCyan}{LiuChaos}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiuChaos}}\\
 \hyperlink{blk:LiuChenLu}{\textcolor{neonCyan}{LiuChenLu}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiuChenLu}}\\
 \hyperlink{blk:LiuSuOsc}{\textcolor{neonCyan}{LiuSuOsc}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiuSuOsc}}\\
+\hyperlink{blk:LiveAutoShift}{\textcolor{neonCyan}{LiveAutoShift}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiveAutoShift}}\\
+\hyperlink{blk:LiveChord}{\textcolor{neonCyan}{LiveChord}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiveChord}}\\
+\hyperlink{blk:LiveClipper}{\textcolor{neonCyan}{LiveClipper}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiveClipper}}\\
+\hyperlink{blk:LiveGate}{\textcolor{neonCyan}{LiveGate}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiveGate}}\\
+\hyperlink{blk:LivePitch}{\textcolor{neonCyan}{LivePitch}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LivePitch}}\\
+\hyperlink{blk:LiveTransientShaper}{\textcolor{neonCyan}{LiveTransientShaper}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LiveTransientShaper}}\\
 \hyperlink{blk:LmsCanceller}{\textcolor{neonCyan}{LmsCanceller}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LmsCanceller}}\\
 \hyperlink{blk:LoadingPulseOsc}{\textcolor{neonCyan}{LoadingPulseOsc}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LoadingPulseOsc}}\\
 \hyperlink{blk:LockClickOsc}{\textcolor{neonCyan}{LockClickOsc}}\,\dotfill\,\textcolor{textDim}{\pageref{blk:LockClickOsc}}\\
