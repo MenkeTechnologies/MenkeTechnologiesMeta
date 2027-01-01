@@ -3685,7 +3685,7 @@ POWERLEVEL9K_DIR_FOREGROUND=254      (near-white)</pre>
 <p>The banner (zpwrClearList) prints colorized file listings on login. Instant prompt redirects all stdout/stderr during init to a buffer. If zpwrClearList runs during this window, the output gets swallowed or garbled. <strong>ZPWR</strong>&#x27;s fix: 1. Check if __p9k_instant_prompt_active is set 2. If so, defer zpwrClearList to AFTER p10k finalize 3. The banner appears cleanly after the prompt settles.</p>
 <h5 class="enc-h5">THE eza –classify=always FIX</h5>
 <p>Under instant prompt, fd/stdout gets redirected. eza&#x27;s –classify flag (append */ to dirs) auto-detects terminal capabilities. When stdout is redirected, it thinks there&#x27;s no terminal and drops the indicators. Fix: use –classify=always to force classification regardless of fd state. <strong>ZPWR_EXA</strong>_COMMAND uses this:</p>
-<pre class="enc-code">command eza -il --classify=always -H --color-scale -g -a</pre>
+<pre class="enc-code">command eza --git -il --classify=always -H --color-scale -g -a</pre>
 <h5 class="enc-h5">$TTY IMMUNE TO FD REDIRECTS</h5>
 <p>Zsh sets $TTY before rc files load. Instant prompt redirects fds 0/1/2, but $TTY still points to the real terminal. <strong>ZPWR</strong> captures it: export <strong>ZPWR_TTY</strong>=$TTY This is used by the custom_tty prompt segment.</p>
 </div></section>
@@ -4357,15 +4357,15 @@ lsofrs -u (whoami) -a -i         # your network connections</pre>
 <p>// ls is dead. long live ls. //</p>
 <p>eza is the modern Rust replacement for ls, formerly known as exa. Maintained by eza-community after exa&#x27;s author went AWOL. In zpwr, it&#x27;s the default file lister for everything.</p>
 <h5 class="enc-h5">$<strong>ZPWR_EXA</strong>_COMMAND — THE CONFIGURED INVOCATION</h5>
-<pre class="enc-code">command eza -il --classify=always -H --color-scale -g -a --colour=always</pre>
-<p>Every flag earns its place: -i                 # show inode numbers -l                 # long listing format –classify=always  # / after dirs, * after executables, always -H                 # show hard link count –color-scale      # gradient colors for file sizes and ages -g                 # show group ownership -a                 # show hidden files (dotfiles) –colour=always    # force color even when piped.</p>
+<pre class="enc-code">command eza --git -il --classify=always -H --color-scale -g -a --colour=always</pre>
+<p>Every flag earns its place: –git              # git status per file (M modified, N new, I ignored) -i                 # show inode numbers -l                 # long listing format –classify=always  # / after dirs, * after executables, always -H                 # show hard link count –color-scale      # gradient colors for file sizes and ages -g                 # show group ownership -a                 # show hidden files (dotfiles) –colour=always    # force color even when piped.</p>
 <h5 class="enc-h5">WHY –classify=always?</h5>
 <p>Not just -F. Under p10k instant prompt, stdout gets redirected during init. eza&#x27;s –classify auto-detects terminal capabilities and when stdout is redirected, it drops the indicators. The =always suffix forces classification regardless of fd state. Without it, your login banner loses all the / and * markers.</p>
 <h5 class="enc-h5">WHERE IT&#x27;S USED</h5>
 <p>ZpwrClearList and zpwrListNoClear both eval $<strong>ZPWR_EXA</strong>_COMMAND. The fallback chain: eza -&gt; grc + gls -&gt; raw ls. zpwrListNoClear checks for eza first, falls back to gls on macOS (with grc for colorization) or plain ls on Linux.</p>
-<pre class="enc-code">alias eza=&quot;ZPWR_EXA_COMMAND --git&quot;  # bound in zpwrBindAliasesLate
-alias lr=&quot;ZPWR_EXA_COMMAND --git -R --tree | less -rMN&quot;</pre>
-<p>Only these aliases pass --git (git status per file): it scans the whole repo, too slow for a listing after every cd. The lr alias gives you a recursive tree piped through less with line numbers — a full filesystem X-ray.</p>
+<pre class="enc-code">alias eza=&quot;ZPWR_EXA_COMMAND&quot;  # bound in zpwrBindAliasesLate
+alias lr=&quot;ZPWR_EXA_COMMAND -R --tree | less -rMN&quot;</pre>
+<p>The lr alias gives you a recursive tree piped through less with line numbers — a full filesystem X-ray.</p>
 <h5 class="enc-h5">EXTENDED ATTRIBUTES</h5>
 <p>Set <strong>ZPWR_EXA</strong>_EXTENDED=true in .zpwr_env.sh to add –extended, which shows xattr metadata on macOS (com.apple.quarantine etc).</p>
 </div></section>

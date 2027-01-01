@@ -279,11 +279,9 @@ The renderer (`zpc::renderReferenceHtml`) lives in zpwr-patch-core and is shared
 Headless unit tests (no GUI/audio device, CI-friendly):
 
 ```sh
-cmake --build build --target ScriptEngineTest FxPatchGraphTest FxProcessorTest FxAssetsTest
+cmake --build build --target ScriptEngineTest FxPatchGraphTest
 build/ScriptEngineTest_artefacts/Debug/ScriptEngineTest
 build/FxPatchGraphTest_artefacts/Debug/FxPatchGraphTest
-build/FxProcessorTest_artefacts/Debug/FxProcessorTest
-build/FxAssetsTest_artefacts/Debug/FxAssetsTest
 ```
 
 The latency-alignment pass itself is covered by `LatencyTest` in zpwr-patch-core (it needs the
@@ -332,7 +330,7 @@ The routing engine itself lives in **[zpwr-patch-core](https://github.com/MenkeT
 | `src/PluginEditor.*`     | WebView editor: catalog/patch/preset native functions over `zpc::PatchEngine` |
 | `libs/zpwr-patch-core/webui/` | Cyberpunk patcher UI (shared; embedded via `juce_add_binary_data`) |
 | `libs/zpwr-clip-engine/` | Clip-tab module and grid (submodule): `webui/clip`, `webui/grid`, `zpc/ClipSeq.h` |
-| `tests/`, `tools/gen_reference.cpp` | `ScriptEngineTest`, `FxPatchGraphTest`, `FxProcessorTest` (plugin processor), `FxAssetsTest` (embedded WebView bundle); reference-doc generator |
+| `tests/`, `tools/gen_reference.cpp` | `ScriptEngineTest`, `FxPatchGraphTest`; reference-doc generator |
 | `scripts/`               | pnpm build wrappers, `build_pkg.sh` (macOS installer), `build_win.ps1` (Windows), `reference_pdf.sh` (reference PDF) |
 | `docs/`                  | GitHub Pages: `index.html` (guide), `report.html` (engineering report), generated `reference.html` / `reference.pdf` |
 
