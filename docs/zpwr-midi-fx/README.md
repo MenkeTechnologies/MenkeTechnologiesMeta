@@ -218,7 +218,7 @@ The renderer (`zpc::renderReferenceHtml`) lives in zpwr-patch-core and is shared
 ctest --test-dir build --output-on-failure
 ```
 
-Coverage: the chord dictionary and voicing engine, scale quantizer, Euclidean generator, cellular-automaton cores, arpeggiator traversal, and the full patch graph — routing, pass-through, every module, the mod matrix (soft-key / aftertouch / envelope modulation) and JSON round-tripping.
+Coverage: the chord dictionary and voicing engine, scale quantizer, Euclidean generator, cellular-automaton cores, arpeggiator traversal, and the full patch graph — routing, pass-through, every module, the mod matrix (soft-key / aftertouch / envelope modulation) and JSON round-tripping. The processor itself is driven through `processBlock`: every factory program (registered blocks, feed-forward routing, notes produced, nothing left sounding), MIDI boundary values (note 0/127, velocity 1/127, channel 16), master bypass, Program Change / Bank Select addressing, voices released across a program switch or bypass toggle, sample-rate / block-size / tempo edges, and plugin-state round-trips (including legacy single-patch sessions and rejected garbage). The processor test isolates itself from the user's last-preset file.
 
 The NOTE SAFETY prover (below) is pure JS with its own node test:
 

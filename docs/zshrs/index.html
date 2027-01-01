@@ -123,7 +123,7 @@
             <span class="sep">/</span>
             <a href="https://docs.rs/zshrs" target="_blank" rel="noopener noreferrer">docs.rs</a>
           </nav>
-          <p class="docs-build-line">zshrs v0.13.89 · Anti-fork architecture · 48 coreutils builtins · VM-executed parallel · Bytecode caching · JIT · <a href="reference.html" style="color: var(--cyan);">Full reference</a> · <a href="daemon-report.html" style="color: var(--cyan);">Daemon impl map</a> · <a href="report.html" style="color: var(--cyan);">Coverage report</a> · <a href="port_report.html" style="color: var(--cyan);">Port report</a> · <a href="parity_report.html" style="color: var(--cyan);">Parity report</a></p>
+          <p class="docs-build-line">zshrs v0.13.91 · Anti-fork architecture · 48 coreutils builtins · VM-executed parallel · Bytecode caching · JIT · <a href="reference.html" style="color: var(--cyan);">Full reference</a> · <a href="daemon-report.html" style="color: var(--cyan);">Daemon impl map</a> · <a href="report.html" style="color: var(--cyan);">Coverage report</a> · <a href="port_report.html" style="color: var(--cyan);">Port report</a> · <a href="parity_report.html" style="color: var(--cyan);">Parity report</a></p>
         </div>
         <div class="tutorial-toolbar">
           <button type="button" class="btn btn-secondary" id="btnTheme" title="Toggle light/dark">Theme</button>
@@ -1380,6 +1380,38 @@ git diff --cached | <span class="keyword">ai</span> -v msg -s <span class="strin
           <li>The run prints a per-way table &mdash; cases, mismatches, and the exact reference binary and release.</li>
           <li>A missing reference is a skip; <code>ZSHRS_REQUIRE_REF_SHELLS</code> makes a missing required one fatal.</li>
         </ul>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════ -->
+      <section class="tutorial-section" id="fish-drop-in">
+        <h2><span class="section-num">[0x07f]</span> THE FISH DROP-IN</h2>
+
+        <p><code>zshrs --fish</code>, or a link to the binary named <code>fish</code>, runs fish syntax with
+        the behaviour of fish 4.10. Input is parsed whole and rewritten into zsh text that the ordinary engine
+        runs, so fish scripts get the bytecode VM and the native line editor.</p>
+
+        <div class="code-block">zshrs --fish                                 <span class="comment"># interactive</span>
+zshrs --fish script.fish                     <span class="comment"># a script</span>
+zshrs --fish -c <span class="string">'set l a b "c d"; count $l'</span>  <span class="comment"># 3</span>
+zshrs --fish-translate script.fish           <span class="comment"># print the zsh translation</span></div>
+
+        <table class="arch-table">
+          <tr><th>Area</th><th>What follows fish</th></tr>
+          <tr><td>Language</td><td>List variables, slices, scopes, brace and wildcard expansion, status rules; a syntax error anywhere prevents the first command</td></tr>
+          <tr><td>Builtins</td><td><code>set</code>, <code>string</code>, <code>math</code>, <code>path</code>, <code>argparse</code>, <code>read</code>, <code>status</code>, <code>functions</code>, <code>abbr</code>, <code>bind</code>, <code>history</code>, <code>set_color</code> and the job commands, in-process</td></tr>
+          <tr><td>Events and jobs</td><td><code>--on-event</code>, <code>--on-variable</code>, <code>--on-signal</code> and exit handlers, <code>block</code>; a pipeline starts only when every command in it exists</td></tr>
+          <tr><td>Errors</td><td>File, line, caret and call stack in fish&rsquo;s format; <code>$fish_trace</code></td></tr>
+          <tr><td>Configuration</td><td>The user, system and vendor <code>conf.d</code>, then both <code>config.fish</code> files; universal variables in fish&rsquo;s own file</td></tr>
+          <tr><td>Prompt</td><td><code>fish_prompt</code>, <code>fish_right_prompt</code>, abbreviations, autosuggestions, key bindings, terminal marks</td></tr>
+          <tr><td>Completion</td><td>fish&rsquo;s own completion definitions, ranking and pager</td></tr>
+        </table>
+
+        <p>fish has a grammar of its own, so it is not a row of the matrix above: <code>tests/fish_parity.rs</code>
+        runs the same scripts through both shells, and <code>parity-fuzz --shell fish</code> compares generated
+        programs in CI. fish&rsquo;s own functions and completion scripts are read from an installed
+        <code>fish</code>; without one the language and builtins still work. The
+        <a href="https://github.com/MenkeTechnologies/zshrs/blob/main/docs/FISH.md">full guide</a> has the options,
+        the startup order and the known differences.</p>
       </section>
 
       <section class="tutorial-section">

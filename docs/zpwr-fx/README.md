@@ -108,7 +108,7 @@ Every block param has a **mod source + depth** (detail panel → MODULATION). An
 
 ## [0x03] SOFT KEYS
 
-JUCE's parameter list must be static for host automation. So the **host-automatable params are the Soft Keys + Master In/Out/Bypass + a reserved pool of 96 `Auto N` params**; the patch itself (block types, routing, block params) is plugin state the UI edits and the plugin persists. The Soft Keys are an **expandable pool** — a fixed ceiling of host params is created up front (32), and the `+`/`−` controls above the knob row set how many are active (16 by default); the active count is saved with the plugin state. Soft keys are patchable as modulation sources — exactly the H3000 model. The **reserved auto-param pool** lets you right-click any block param and bind it to an `Auto N` host slot (the Kontakt/Reaktor model), so any module parameter becomes host-automatable / CC-mappable — 32 soft keys + 96 auto params = **128 CC-mappable slots**, one per MIDI CC. Editing is lock-free: atomic param writes for live tweaks, an atomic graph swap on structural edits.
+JUCE's parameter list must be static for host automation. So the **host-automatable params are the Soft Keys + Master In/Out/Bypass + a reserved pool of 96 `Auto N` params**; the patch itself (block types, routing, block params) is plugin state the UI edits and the plugin persists. The Soft Keys are an **expandable pool** — a fixed ceiling of host params is created up front (32), and the `+`/`−` controls above the knob row set how many are active (16 by default); the active count is saved with the plugin state. Soft keys are patchable as modulation sources — exactly the H3000 model. The **reserved auto-param pool** lets you right-click any block param and bind it to an `Auto N` host slot (the Kontakt/Reaktor model), so any module parameter becomes host-automatable / CC-mappable — 32 soft keys + 96 auto params = **128 CC-mappable slots**, one per MIDI CC. A host-driven change to a bound block param on the active layer (DAW automation, host UI) moves its knob in the UI (polled via `autoValues`); bound mixer targets do not follow yet. Editing is lock-free: atomic param writes for live tweaks, an atomic graph swap on structural edits.
 
 ---
 
@@ -276,12 +276,14 @@ The renderer (`zpc::renderReferenceHtml`) lives in zpwr-patch-core and is shared
 
 ## [0x0A] TESTS
 
-Two headless unit tests (no GUI/audio device, CI-friendly):
+Headless unit tests (no GUI/audio device, CI-friendly):
 
 ```sh
-cmake --build build --target ScriptEngineTest FxPatchGraphTest
+cmake --build build --target ScriptEngineTest FxPatchGraphTest FxProcessorTest FxAssetsTest
 build/ScriptEngineTest_artefacts/Debug/ScriptEngineTest
 build/FxPatchGraphTest_artefacts/Debug/FxPatchGraphTest
+build/FxProcessorTest_artefacts/Debug/FxProcessorTest
+build/FxAssetsTest_artefacts/Debug/FxAssetsTest
 ```
 
 The latency-alignment pass itself is covered by `LatencyTest` in zpwr-patch-core (it needs the
@@ -330,7 +332,7 @@ The routing engine itself lives in **[zpwr-patch-core](https://github.com/MenkeT
 | `src/PluginEditor.*`     | WebView editor: catalog/patch/preset native functions over `zpc::PatchEngine` |
 | `libs/zpwr-patch-core/webui/` | Cyberpunk patcher UI (shared; embedded via `juce_add_binary_data`) |
 | `libs/zpwr-clip-engine/` | Clip-tab module and grid (submodule): `webui/clip`, `webui/grid`, `zpc/ClipSeq.h` |
-| `tests/`, `tools/gen_reference.cpp` | `ScriptEngineTest`, `FxPatchGraphTest`; reference-doc generator |
+| `tests/`, `tools/gen_reference.cpp` | `ScriptEngineTest`, `FxPatchGraphTest`, `FxProcessorTest` (plugin processor), `FxAssetsTest` (embedded WebView bundle); reference-doc generator |
 | `scripts/`               | pnpm build wrappers, `build_pkg.sh` (macOS installer), `build_win.ps1` (Windows), `reference_pdf.sh` (reference PDF) |
 | `docs/`                  | GitHub Pages: `index.html` (guide), `report.html` (engineering report), generated `reference.html` / `reference.pdf` |
 
